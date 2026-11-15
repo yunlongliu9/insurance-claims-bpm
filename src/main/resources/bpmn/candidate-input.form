@@ -1,0 +1,82 @@
+{
+  "components": [
+    {
+      "text": "# Full Name",
+      "type": "text",
+      "layout": {
+        "row": "Row_00qkzm2",
+        "columns": 4
+      },
+      "id": "Field_1yejqcy"
+    },
+    {
+      "label": "Text field",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_00qkzm2",
+        "columns": 12
+      },
+      "id": "Field_1v9ft7y",
+      "key": "candidate_name"
+    },
+    {
+      "label": "Residence in Germany",
+      "type": "checkbox",
+      "id": "Field_residenceGermany",
+      "key": "residenceGermany",
+      "defaultValue": false
+    },
+    {
+      "label": "Age",
+      "type": "number",
+      "id": "Field_age",
+      "key": "age",
+      "validate": {
+        "required": true,
+        "min": 0
+      }
+    },
+    {
+      "label": "Employment status",
+      "type": "select",
+      "id": "Field_employmentStatus",
+      "key": "employmentStatus",
+      "values": [
+        {
+          "label": "Employed",
+          "value": "employed"
+        },
+        {
+          "label": "Self-employed",
+          "value": "self-employed"
+        },
+        {
+          "label": "Unemployed",
+          "value": "unemployed"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Gross annual income",
+      "type": "number",
+      "id": "Field_grossAnnualIncome",
+      "key": "grossAnnualIncome",
+      "validate": {
+        "required": true,
+        "min": 0
+      }
+    }
+  ],
+  "type": "default",
+  "id": "insuranceApplicationForm",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}
