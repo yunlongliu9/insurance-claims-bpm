@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: artemis
+  namespace: insurance
+
+spec:
+  serviceName: artemis
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: artemis
+
+  template:
+    metadata:
+      labels:
+        app: artemis
+    spec:
+      containers:
+        - name: artemis
+          image: apache/activemq-artemis:latest
+          ports:
+            - containerPort: 8161
+            - containerPort: 61616
+
+          env:
+            - name: ARTEMIS_USER
+              value: insurance
+            - name: ARTEMIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: artemis-secret
+                  key: password
+            - name: ANONYMOUS_LOGIN
+              value: "false"
+
+          volumeMounts:
+            - name: artemis-data
+              mountPath: /var/lib/artemis-instance
+
+  volumeClaimTemplates:
+    - metadata:
+        name: artemis-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: standard
+        resources:
+          requests:
+            storage: 2Gi

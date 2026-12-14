@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cibseven
+  namespace: insurance
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: cibseven
+
+  template:
+    metadata:
+      labels:
+        app: cibseven
+    spec:
+      containers:
+        - name: cibseven
+          image: cibseven/cibseven:2.2.0
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: HISTORY_LEVEL
+              value: audit
+            - name: DB_DRIVER
+              value: org.postgresql.Driver
+            - name: DB_URL
+              value: jdbc:postgresql://postgres:5432/insurance
+            - name: DB_USERNAME
+              value: insurance
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: password
+
+          volumeMounts:
+            - name: bpm-config
+              mountPath: /camunda/conf/bpm-platform.xml
+              subPath: bpm-platform.xml
+              readOnly: true
+
+      volumes:
+        - name: bpm-config
+          configMap:
+            name: cibseven-config

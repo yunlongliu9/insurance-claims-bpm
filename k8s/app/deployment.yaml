@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: insurance
+spec:
+  
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: insurance-app
+
+  template:
+    metadata:
+      labels:
+        app: insurance-app
+
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: app
+          image: insurance-claims-bpm-app:latest
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8081
+
+          env:
+            - name: DB_URL
+              value: jdbc:postgresql://postgres:5432/insurance
+
+            - name: CIBSEVEN_URL
+              value: http://cibseven:8080/engine-rest
+
+            - name: INSURANCE_SERVICE_URL
+              value: http://app:8081
+
+            - name: QUARKUS_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: password
+
+            - name: QUARKUS_ARTEMIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: artemis-secret
+                  key: password
+
+          volumeMounts:
+            - name: source-code
+              mountPath: /app
+
+            - name: maven-cache
+              mountPath: /root/.m2
+
+      volumes:
+        - name: source-code
+          hostPath:
+            path: /mnt/insurance-app
+            type: Directory
+
+        - name: maven-cache
+          persistentVolumeClaim:
+            claimName: maven-cache
