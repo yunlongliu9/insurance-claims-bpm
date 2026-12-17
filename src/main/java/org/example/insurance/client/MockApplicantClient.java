@@ -72,7 +72,7 @@ public class MockApplicantClient {
                     "dentalTreatment": {"value": false, "type": "Boolean"},
                     "deductible": {"value": 1000, "type": "Integer"},
                     "identityDocumentNumber": {"value": "TEST123456", "type": "String"},
-        "identityDocumentCountry": {"value": "DE", "type": "String"},
+        "identityDocumentCountry": {"value": "DE", "type": "String"}
                   }
                 }
                 """.formatted(
@@ -84,7 +84,7 @@ public class MockApplicantClient {
                 chronicCondition);
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080/engine-rest/message"))
+                .uri(URI.create("http://localhost:18080/engine-rest/message"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(json))
                 .build();

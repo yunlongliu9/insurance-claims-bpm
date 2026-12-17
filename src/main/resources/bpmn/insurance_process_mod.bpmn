@@ -47,7 +47,7 @@
         <bpmn:flowNodeRef>Event_0jjl6pw</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:exclusiveGateway id="Gateway_0e3r0cs" name="Manual Review Required?">
+    <bpmn:exclusiveGateway id="Gateway_0e3r0cs" name="Manual Review Required?" default="Flow_0wsvbsc">
       <bpmn:incoming>Flow_1e9uqk2</bpmn:incoming>
       <bpmn:outgoing>Flow_0wsvbsc</bpmn:outgoing>
       <bpmn:outgoing>Flow_0ic55da</bpmn:outgoing>
@@ -57,7 +57,7 @@
       <bpmn:incoming>Flow_017jg34</bpmn:incoming>
       <bpmn:outgoing>Flow_1e9uqk2</bpmn:outgoing>
     </bpmn:businessRuleTask>
-    <bpmn:exclusiveGateway id="Gateway_10z4f12" name="Eligible?">
+    <bpmn:exclusiveGateway id="Gateway_10z4f12" name="Eligible?" default="Flow_0pfz7sg">
       <bpmn:incoming>Flow_1iy2xc7</bpmn:incoming>
       <bpmn:outgoing>Flow_0pfz7sg</bpmn:outgoing>
       <bpmn:outgoing>Flow_0ogacx9</bpmn:outgoing>
@@ -195,7 +195,7 @@ identityDocumentCountry: execution.getVariable("identityDocumentCountry")
           <bpmn:targetRef>DataStoreReference_0eve6dz</bpmn:targetRef>
         </bpmn:dataOutputAssociation>
       </bpmn:serviceTask>
-      <bpmn:exclusiveGateway id="Gateway_1ocsetu" name="Exists?">
+      <bpmn:exclusiveGateway id="Gateway_1ocsetu" name="Exists?" default="Flow_05h9k1l">
         <bpmn:incoming>Flow_05ldbwl</bpmn:incoming>
         <bpmn:outgoing>Flow_05h9k1l</bpmn:outgoing>
         <bpmn:outgoing>Flow_08out53</bpmn:outgoing>
