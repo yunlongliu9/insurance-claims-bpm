@@ -11,6 +11,17 @@ public class ApplicantMessageRoute extends RouteBuilder {
     @Override
     public void configure() {
 
+            // MQ → LLM → MQ
+            from("jms:queue:llm.request")
+                            .routeId("llm-request-consumer")
+                            .bean("applicationCoordinator", "runLlm")
+                            .to("jms:queue:llm.response");
+
+            // MQ → Validation → Applicant
+            from("jms:queue:llm.response")
+                            .routeId("llm-response-consumer")
+                            .bean("applicationCoordinator", "handleLlmResponse");
+
         // Producer: send to Artemis
         from("direct:createApplicant")
                 .routeId("applicant-producer")
@@ -21,7 +32,9 @@ public class ApplicantMessageRoute extends RouteBuilder {
                         .routeId("applicant-consumer")
                         .log("Received applicant: ${body}")
                         .bean("applicantService", "saveApplicant")
-                        .bean("bpmnStarter", "start");
+                        .filter(body().isNotNull())
+                        .bean("bpmnStarter", "start")
+                        .end();
 
         from("direct:renewApplicant")
                 .routeId("applicant-renew-producer")

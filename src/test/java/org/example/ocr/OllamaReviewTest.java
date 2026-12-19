@@ -16,7 +16,7 @@ public class OllamaReviewTest {
                 .recognizeDetailed(photo);
 
         var result = new OllamaReviewService()
-                .review(photo, ocrJson);
+                .review(java.nio.file.Files.readAllBytes(photo), ocrJson);
 
         System.out.println("=== INPUT FORM ===");
         System.out.println(

@@ -16,14 +16,14 @@ public class OllamaReviewService {
     public record Result(InputForm inputForm, boolean requiresReview) {
     }
 
-    public Result review(Path photo, String ocrJson) throws Exception {
+    public Result review(byte[] image, String ocrJson) throws Exception {
         ObjectNode message = mapper.createObjectNode();
         message.put("role", "user");
         message.put("content",
                 Files.readString(Path.of("photos/insurance-ocr-prompt.txt"))
                         + "\n\nOCR:\n" + ocrJson);
         message.putArray("images").add(
-                Base64.getEncoder().encodeToString(Files.readAllBytes(photo)));
+                Base64.getEncoder().encodeToString(image));
 
         ObjectNode request = mapper.createObjectNode();
         request.put("model", "qwen3-vl:8b");
@@ -117,7 +117,7 @@ public class OllamaReviewService {
         System.out.println("OCR REVIEW COUNT: " + result.path("review").size());
         System.out.println("OCR REQUIRES REVIEW: " + requiresReview);
 
-        
+
         System.out.println("OCR REVIEW REASONS: " + result.path("review").toPrettyString());
         ((ObjectNode) result).remove("review");
 

@@ -5,7 +5,9 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.ServiceUnavailableException;
-
+import java.nio.file.Files;
+import java.util.UUID;
+import jakarta.inject.Named;
 import org.apache.camel.ProducerTemplate;
 import org.example.model.InputForm;
 import org.example.ocr.OcrService;
@@ -18,8 +20,20 @@ import java.net.URI;
 import java.net.http.*;
 import java.nio.file.Path;
 
+@Named("applicationCoordinator")
 @ApplicationScoped
 public class ApplicationCoordinator {
+    public record LlmRequest(
+            String requestId,
+            byte[] image,
+            String ocrJson) {
+    }
+
+    public record LlmResponse(
+            String requestId,
+            InputForm inputForm,
+            boolean requiresReview) {
+    }
 
     @Inject
     ProducerTemplate producerTemplate;
@@ -46,9 +60,60 @@ public class ApplicationCoordinator {
                 mapper.writeValueAsString(form));
     }
 
+    public String runLlm(String body) throws Exception {
+
+        LlmRequest request = mapper.readValue(
+                body, LlmRequest.class);
+
+        System.out.println("LLM START: " + request.requestId());
+
+        OllamaReviewService.Result result = ollamaService.review(
+                request.image(),
+                request.ocrJson());
+
+        LlmResponse response = new LlmResponse(
+                request.requestId(),
+                result.inputForm(),
+                result.requiresReview());
+
+        System.out.println("LLM FINISHED: " + request.requestId());
+
+        return mapper.writeValueAsString(response);
+    }
+
+    public void handleLlmResponse(String body) throws Exception {
+
+        LlmResponse response = mapper.readValue(
+                body, LlmResponse.class);
+
+        System.out.println(
+                "LLM RESPONSE RECEIVED: " + response.requestId());
+
+        InputForm form = response.inputForm();
+
+        ValidationResult validation = validationService.validate(form);
+
+        System.out.println(
+                "VALIDATION ERRORS: " + validation.errors());
+
+        if (response.requiresReview() || !validation.valid()) {
+
+            System.out.println(
+                    "MANUAL REVIEW REQUIRED: " + response.requestId());
+
+            return;
+        }
+
+        producerTemplate.sendBody(
+                "direct:createApplicant",
+                mapper.writeValueAsString(form));
+
+        System.out.println(
+                "APPLICANT SUBMITTED: " + response.requestId());
+    }
+
     // 纸质申请：OCR → Ollama → Validation
-    public OllamaReviewService.Result submitPaper(Path photo)
-            throws Exception {
+    public String submitPaper(Path photo) throws Exception {
 
         if (!ollamaAvailable()) {
             throw new ServiceUnavailableException(
@@ -57,26 +122,20 @@ public class ApplicationCoordinator {
 
         String ocrJson = ocrService.recognizeDetailed(photo);
 
-        OllamaReviewService.Result result = ollamaService.review(photo, ocrJson);
+        String requestId = UUID.randomUUID().toString();
 
-        ValidationResult validation = validationService.validate(result.inputForm());
-        System.out.println("AI REVIEW: " + result.requiresReview());
-        System.out.println("VALIDATION VALID: " + validation.valid());
-        System.out.println("VALIDATION ERRORS: " + validation.errors());
-        boolean needsReview = result.requiresReview() || !validation.valid();
-        System.out.println("VALIDATION ERRORS: " + validation.errors());
+        LlmRequest request = new LlmRequest(
+                requestId,
+                Files.readAllBytes(photo),
+                ocrJson);
 
-        if (!needsReview) {
-            submit(result.inputForm());
-        }
-        // 暂时不自动进入 Camel。
-        // 需要人工审核时，后续由审核流程处理。
-        // 注意：当前 Result 只包含 inputForm 和 requiresReview，
-        // 因此 validation.errors() 尚未向调用方返回。
+        producerTemplate.sendBody(
+                "jms:queue:llm.request",
+                mapper.writeValueAsString(request));
 
-        return new OllamaReviewService.Result(
-                result.inputForm(),
-                needsReview);
+        System.out.println("LLM REQUEST SENT: " + requestId);
+
+        return requestId;
     }
 
     private boolean ollamaAvailable() {

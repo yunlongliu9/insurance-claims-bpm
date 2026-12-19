@@ -68,13 +68,13 @@ public class DocEntrance {
                     "Only PNG/JPG/PDF images are supported by this entrance");
         }
 
-        OllamaReviewService.Result result;
+        String requestId;
 
         if (extension.endsWith(".pdf")) {
             Path tempDir = Files.createTempDirectory("insurance-pdf-");
             try {
                 Path image = convertPdfToImage(file, tempDir);
-                result = coordinator.submitPaper(image);
+                requestId = coordinator.submitPaper(image);
             } finally {
                 try (var paths = Files.walk(tempDir)) {
                     for (Path p : paths.sorted(
@@ -84,12 +84,14 @@ public class DocEntrance {
                 }
             }
         } else {
-            result = coordinator.submitPaper(file);
+            requestId = coordinator.submitPaper(file);
         }
 
-        return Response.ok(new DocumentResponse(
-                result.inputForm(),
-                result.requiresReview())).build();
+        return Response.accepted()
+                .entity(java.util.Map.of(
+                        "message", "Document submitted",
+                        "requestId", requestId))
+                .build();
     }
 
    

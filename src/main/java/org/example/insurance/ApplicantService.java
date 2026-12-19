@@ -124,6 +124,8 @@ public class ApplicantService {
 identity_document_number, identity_document_country
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'applicant', ?, ?)
+                ON CONFLICT (identity_document_country, identity_document_number)
+                DO NOTHING
                 RETURNING applicant_id""";
 
         try (Connection conn = dataSource.getConnection();
@@ -152,7 +154,8 @@ identity_document_number, identity_document_country
             stmt.setString(19, applicant.path("identityDocumentCountry").asText());
             try (ResultSet rs = stmt.executeQuery()) {
                 if (!rs.next()) {
-                    throw new IllegalStateException("INSERT did not return an ID");
+                    System.out.println("Application rejected: applicant already exists");
+                    return null;
                 }
 
                 String id = rs.getString("applicant_id");
