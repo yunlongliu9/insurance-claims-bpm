@@ -43,5 +43,9 @@ public interface CibSevenClient {
             @PathParam("id") String id,
             Map<String, Object> body
     );
+
+    @POST
+    @Path("/message")
+    List<Map<String, Object>> correlateMessage(Map<String, Object> body);
 }
 

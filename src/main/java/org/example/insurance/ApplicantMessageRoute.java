@@ -18,9 +18,10 @@ public class ApplicantMessageRoute extends RouteBuilder {
 
         // Consumer: from Artemis receive applicant messages
         from("jms:queue:applicant.create")
-                .routeId("applicant-consumer")
-                .log("Received applicant: ${body}")
-                .bean("applicantService", "saveApplicant");
+                        .routeId("applicant-consumer")
+                        .log("Received applicant: ${body}")
+                        .bean("applicantService", "saveApplicant")
+                        .bean("bpmnStarter", "start");
 
         from("direct:renewApplicant")
                 .routeId("applicant-renew-producer")

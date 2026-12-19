@@ -502,7 +502,7 @@ identityDocumentCountry: execution.getVariable("identityDocumentCountry")
   <camunda:script scriptFormat="javascript">
     var result = JSON.parse(response);
     if (!result.policyNumber || !result.applicantId) {
-      throw new Error("Policy issuance failed");
+      throw new Error("ACTUAL HTTP RESPONSE: " + response);
     }
     true;
   </camunda:script>
@@ -556,11 +556,14 @@ identityDocumentCountry: execution.getVariable("identityDocumentCountry")
     <bpmn:endEvent id="Event_0jjl6pw" name="Declined">
       <bpmn:incoming>Flow_0pfz7sg</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Activity_0p7tfa5" name="Standard Acceptance">
-      <bpmn:incoming>Flow_0wsvbsc</bpmn:incoming>
-      <bpmn:incoming>Flow_1nh95nn</bpmn:incoming>
-      <bpmn:outgoing>Flow_08xefn2</bpmn:outgoing>
-    </bpmn:task>
+    <bpmn:scriptTask id="Activity_0p7tfa5"
+                 name="Standard Acceptance"
+                 scriptFormat="javascript">
+    <bpmn:script>
+        execution.setVariable("underwritingResult", "STANDARD");
+    </bpmn:script>
+</bpmn:scriptTask>
+    
     <bpmn:task id="Activity_0vj0y1b" name="Rated Acceptance">
       <bpmn:incoming>Flow_1xre8fj</bpmn:incoming>
       <bpmn:outgoing>Flow_022rgbb</bpmn:outgoing>

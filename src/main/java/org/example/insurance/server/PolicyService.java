@@ -12,6 +12,9 @@ import java.util.UUID;
 @ApplicationScoped
 public class PolicyService {
 
+        // PolicyService.java
+
+        private static final UUID DEFAULT_INSURANCE_TYPE_ID = UUID.fromString("00000000-0000-0000-0000-000000000001");
     @Inject
     PolicyRepository policyRepository;
 
@@ -47,7 +50,7 @@ public class PolicyService {
         policy.policyNumber = "POL-" + policy.id.toString().substring(0, 8).toUpperCase();
         policy.underwritingResult = result;
         policy.createdAt = LocalDateTime.now();
-        policy.insuranceTypeId = insuranceTypeId;
+        policy.insuranceTypeId =  insuranceTypeId == null ? DEFAULT_INSURANCE_TYPE_ID : insuranceTypeId;
         policy.contractText = generateContract(
                 policy.policyNumber,
                 result);

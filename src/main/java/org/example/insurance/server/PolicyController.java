@@ -31,7 +31,6 @@ public class PolicyController {
         if (request == null
                 || request.applicantId() == null
                 || request.underwritingResult() == null
-                || request.insuranceTypeId() == null
                 || request.underwritingResult().isBlank()) {
 
             return Response.status(Response.Status.BAD_REQUEST)

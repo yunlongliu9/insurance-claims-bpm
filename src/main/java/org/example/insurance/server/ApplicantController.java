@@ -1,10 +1,13 @@
 package org.example.insurance.server;
 
+import jakarta.ws.rs.Consumes;
+import org.example.model.InputForm;
 import org.apache.camel.ProducerTemplate;
 import org.example.insurance.ApplicantService;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -15,6 +18,9 @@ import jakarta.ws.rs.core.MediaType;
 public class ApplicantController {
      @Inject
     ProducerTemplate producerTemplate;
+
+    @Inject
+    ApplicationCoordinator coordinator;
 
     @Inject
     ApplicantService applicantService;
@@ -33,11 +39,9 @@ public class ApplicantController {
     }
 
     @POST
-    public void createApplicant(String body) {
-        producerTemplate.sendBody(
-            "direct:createApplicant",
-            body
-        );
+    @Consumes(MediaType.APPLICATION_JSON)
+    public void createApplicant(InputForm form) throws Exception {
+        coordinator.submit(form);
     }
 
     @POST

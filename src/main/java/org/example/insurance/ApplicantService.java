@@ -2,6 +2,10 @@
 package org.example.insurance;
 
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -42,7 +46,11 @@ public class ApplicantService {
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, name);
-            stmt.setDate(2, Date.valueOf(dateOfBirth));
+            LocalDate parsedDate = LocalDate.parse(
+                    dateOfBirth,
+                    DateTimeFormatter.ofPattern("dd.MM.uuuu")
+                );
+                stmt.setDate(2, Date.valueOf(parsedDate));
             stmt.setString(3, identityDocumentNumber);
             stmt.setString(4, identityDocumentCountry);
 
@@ -75,7 +83,9 @@ public class ApplicantService {
             stmt.setString(1, applicant.path("name").asText());
             stmt.setString(2, applicant.path("gender").asText());
             stmt.setString(3, applicant.path("phoneNumber").asText());
-            stmt.setDate(4, Date.valueOf(applicant.path("dateOfBirth").asText()));
+            stmt.setDate(4, Date.valueOf(
+                    LocalDate.parse(applicant.path("dateOfBirth").asText(),
+                            DateTimeFormatter.ofPattern("dd.MM.uuuu"))));
             stmt.setBoolean(5, applicant.path("residenceGermany").asBoolean());
             stmt.setString(6, applicant.path("employmentStatus").asText());
             stmt.setInt(7, applicant.path("grossAnnualIncome").asInt());
@@ -98,7 +108,7 @@ public class ApplicantService {
         }
     }
 
-    public void saveApplicant(String body) throws Exception {
+    public String saveApplicant(String body) throws Exception {
 
         JsonNode applicant = objectMapper.readTree(body);
 
@@ -114,7 +124,7 @@ public class ApplicantService {
 identity_document_number, identity_document_country
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'applicant', ?, ?)
-                """;
+                RETURNING applicant_id""";
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -122,7 +132,9 @@ identity_document_number, identity_document_country
             stmt.setString(1, applicant.path("name").asText());
             stmt.setString(2, applicant.path("gender").asText());
             stmt.setString(3, applicant.path("phoneNumber").asText());
-            stmt.setDate(4, Date.valueOf(applicant.path("dateOfBirth").asText()));
+                    stmt.setDate(4, Date.valueOf(
+                    LocalDate.parse(applicant.path("dateOfBirth").asText(),
+                            DateTimeFormatter.ofPattern("dd.MM.uuuu"))));
             stmt.setBoolean(5, applicant.path("residenceGermany").asBoolean());
             stmt.setString(6, applicant.path("employmentStatus").asText());
             stmt.setInt(7, applicant.path("grossAnnualIncome").asInt());
@@ -138,7 +150,18 @@ identity_document_number, identity_document_country
             stmt.setBoolean(17, applicant.path("priorAdverseDecision").asBoolean());
             stmt.setString(18, applicant.path("identityDocumentNumber").asText());
             stmt.setString(19, applicant.path("identityDocumentCountry").asText());
-            stmt.executeUpdate();
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IllegalStateException("INSERT did not return an ID");
+                }
+
+                String id = rs.getString("applicant_id");
+
+                ((com.fasterxml.jackson.databind.node.ObjectNode) applicant)
+                        .put("applicantId", id);
+
+                return objectMapper.writeValueAsString(applicant);
+            }
         }
     }
 }

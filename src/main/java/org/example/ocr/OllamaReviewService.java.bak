@@ -1,0 +1,65 @@
+
+package org.example.ocr;
+
+import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.databind.node.*;
+import org.example.model.InputForm;
+import java.nio.file.*;
+import java.net.URI;
+import java.net.http.*;
+import java.util.Base64;
+
+public class OllamaReviewService {
+
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    public record Result(InputForm inputForm, boolean requiresReview) {
+    }
+
+    public Result review(Path photo, String ocrJson) throws Exception {
+        ObjectNode message = mapper.createObjectNode();
+        message.put("role", "user");
+        message.put("content",
+                Files.readString(Path.of("photos/insurance-ocr-prompt.txt"))
+                        + "\n\nOCR:\n" + ocrJson);
+        message.putArray("images").add(
+                Base64.getEncoder().encodeToString(Files.readAllBytes(photo)));
+
+        ObjectNode request = mapper.createObjectNode();
+        request.put("model", "qwen3-vl:8b");
+        request.put("stream", false);
+        request.put("format", "json");
+        request.putArray("messages").add(message);
+
+        String url = System.getenv().getOrDefault(
+                "OLLAMA_URL", "http://host.docker.internal:11434");
+
+        HttpRequest http = HttpRequest.newBuilder()
+                .uri(URI.create(url + "/api/chat"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(
+                        mapper.writeValueAsString(request)))
+                .build();
+
+        HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(http, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() != 200)
+            throw new IllegalStateException(response.body());
+
+        JsonNode result = mapper.readTree(
+                mapper.readTree(response.body())
+                        .path("message").path("content").asText());
+
+        if (!result.isObject() || !result.path("review").isArray())
+            throw new IllegalStateException("Invalid LLM result");
+
+        boolean requiresReview = !result.path("review").isEmpty();
+        System.out.println("OCR REVIEW REASONS: " + result.path("review").toPrettyString());
+        ((ObjectNode) result).remove("review");
+
+        InputForm form = mapper.treeToValue(result, InputForm.class);
+
+        return new Result(form, requiresReview);
+    }
+}
