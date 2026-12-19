@@ -2,9 +2,14 @@ import json
 import re
 from pathlib import Path
 
-ocr = json.loads(Path("v11-result.json").read_text())
-raw_ai = json.loads(Path("v9-ai-raw.json").read_text())
+OCR_DIR = Path(__file__).resolve().parent
 
+ocr = json.loads(
+    (OCR_DIR / "v11-result.json").read_text()
+)
+raw_ai = json.loads(
+    (OCR_DIR / "v9-ai-raw.json").read_text()
+)
 # Ollama /api/generate 的 response 通常是 JSON 字符串
 ai = raw_ai
 if isinstance(raw_ai, dict) and "response" in raw_ai:

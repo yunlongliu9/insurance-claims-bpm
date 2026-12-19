@@ -5,8 +5,10 @@ import unicodedata
 from pathlib import Path
 from difflib import SequenceMatcher
 
-SOURCE = Path("ocr-detailed.json")
-OUTPUT = Path("v11-result.json")
+OCR_DIR = Path(__file__).resolve().parent
+
+SOURCE = OCR_DIR / "ocr-detailed.json"
+OUTPUT = OCR_DIR / "v11-result.json"
 
 # 字段定义：只描述字段语义，不描述某张表单的内容或坐标。
 # aliases 是表单问题/标签的常见写法，而不是测试数据中的答案。
