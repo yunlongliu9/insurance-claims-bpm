@@ -1,0 +1,39 @@
+{
+  "name": "Hans Müller",
+  "gender": "male",
+  "phoneNumber": "+4917678233055",
+  "dateOfBirth": "03.04.1948",
+  "street": "Hauptstraße 12",
+  "postalCode": "91052",
+  "city": "Erlangen",
+  "residenceGermany": "Ja",
+  "employmentStatus": "EMPLOYED",
+  "grossAnnualIncome": 15600,
+  "chronicConditionFlag": false,
+  "inpatientTreatmentFlag": true,
+  "psychotherapyFlag": true,
+  "outpatientTreatment": true,
+  "dentalTreatmentFlag": true,
+  "spinalHistory": false,
+  "allergyFlag": null,
+  "medicationOngoing": true,
+  "heightCm": 170,
+  "weightKg": 58,
+  "tariffBenefitLevel": null,
+  "deductible": null,
+  "priorAdverseDecision": null,
+  "identityDocumentNumber": "EJP 969 020",
+  "identityDocumentCountry": "DE",
+  "review": [
+    {
+      "field": "weightKg",
+      "raw": "5958",
+      "reason": "OCR显示5958，图像中59被划掉、58有效"
+    },
+    {
+      "field": "allergyFlag",
+      "raw": "Ja nein",
+      "reason": "OCR显示Ja nein，图像无法明确判断最终选择"
+    }
+  ]
+}

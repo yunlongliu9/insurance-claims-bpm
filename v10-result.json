@@ -1,0 +1,221 @@
+{
+  "data": {
+    "name": "Hans Müller",
+    "gender": "male",
+    "phoneNumber": "+4917678233055",
+    "dateOfBirth": "03.04.·1948",
+    "street": "Hauptstraße 12",
+    "postalCode": "91052",
+    "city": "Erlangen",
+    "residenceGermany": null,
+    "employmentStatus": "EMPLOYED",
+    "grossAnnualIncome": 15600,
+    "chronicConditionFlag": false,
+    "inpatientTreatmentFlag": null,
+    "psychotherapyFlag": true,
+    "outpatientTreatment": true,
+    "dentalTreatmentFlag": null,
+    "spinalHistory": null,
+    "allergyFlag": null,
+    "medicationOngoing": true,
+    "heightCm": 170,
+    "weightKg": null,
+    "tariffBenefitLevel": null,
+    "deductible": null,
+    "priorAdverseDecision": null,
+    "identityDocumentNumber": "EJP469020",
+    "identityDocumentCountry": "DE"
+  },
+  "ocrRaw": {
+    "dateOfBirth": "03.04.·1948",
+    "street": "Hauptstraße 12",
+    "postalCode": "91052",
+    "city": "Erlangen",
+    "gender": "m",
+    "phoneNumber": "+491767823 3055",
+    "employmentStatus": "Ja.",
+    "grossAnnualIncome": "15600",
+    "medicationOngoing": "Ja",
+    "heightCm": "170",
+    "weightKg": "5958",
+    "identityDocumentNumber": "EJP469020",
+    "identityDocumentCountry": "DE"
+  },
+  "spatialEvidence": {
+    "chronicConditionFlag": {
+      "rawText": "nein",
+      "confidence": 1,
+      "boundingBox": {
+        "x": 0.47286821720616307,
+        "y": 0.37354651196518485,
+        "width": 0.054263564867851055,
+        "height": 0.020348836825444194
+      },
+      "questionText": "Chronische. Erkrankung ?",
+      "questionBoundingBox": {
+        "x": 0.05608403965912994,
+        "y": 0.3498330810321706,
+        "width": 0.28899471576397234,
+        "height": 0.04306639524606559
+      },
+      "verticalDistance": 0.01235,
+      "reviewRequired": false
+    },
+    "inpatientTreatmentFlag": {
+      "rawText": "Jạ",
+      "confidence": 1,
+      "boundingBox": {
+        "x": 0.4709302331527598,
+        "y": 0.334302325942898,
+        "width": 0.03488371922419625,
+        "height": 0.020348836825444194
+      },
+      "questionText": "Stationäre Behandlung?",
+      "questionBoundingBox": {
+        "x": 0.04063094411144798,
+        "y": 0.3136815470133203,
+        "width": 0.31408695318760016,
+        "height": 0.04414853316086986
+      },
+      "verticalDistance": 0.00872,
+      "reviewRequired": true
+    },
+    "psychotherapyFlag": {
+      "rawText": "Ja",
+      "confidence": 1,
+      "boundingBox": {
+        "x": 0.46705426382928134,
+        "y": 0.3037790698970787,
+        "width": 0.038759688841990936,
+        "height": 0.020348836825444083
+      },
+      "questionText": "Psychotherpie ?",
+      "questionBoundingBox": {
+        "x": 0.042184055463116044,
+        "y": 0.2891969034186168,
+        "width": 0.19857762654622396,
+        "height": 0.037885264249948314
+      },
+      "verticalDistance": 0.00581,
+      "reviewRequired": false
+    },
+    "outpatientTreatment": {
+      "rawText": "Ja",
+      "confidence": 1,
+      "boundingBox": {
+        "x": 0.4689922486658642,
+        "y": 0.2761627908273112,
+        "width": 0.0348837192241962,
+        "height": 0.020348836825444194
+      },
+      "questionText": "Ambulante Behandlung?",
+      "questionBoundingBox": {
+        "x": 0.038614912279838876,
+        "y": 0.2537064062512111,
+        "width": 0.31036707560221355,
+        "height": 0.040552304341242906
+      },
+      "verticalDistance": 0.01235,
+      "reviewRequired": false
+    }
+  },
+  "review": [
+    {
+      "field": "weightKg",
+      "reason": "OCR_VALUE_UNPARSABLE",
+      "ocrRaw": "5958"
+    },
+    {
+      "field": "residenceGermany",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "inpatientTreatmentFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "dentalTreatmentFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "spinalHistory",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "allergyFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "tariffBenefitLevel",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "deductible",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "priorAdverseDecision",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "inpatientTreatmentFlag",
+      "reason": "AMBIGUOUS_OCR_CHARACTER",
+      "ocrRaw": "Jạ",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "phoneNumber",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "+4917678233055",
+      "aiValue": "+49 176 7823 3055",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "grossAnnualIncome",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": 15600,
+      "aiValue": "15000",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "identityDocumentNumber",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "EJP469020",
+      "aiValue": "EJP 969 020",
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "comparison": {
+    "agreements": [
+      "name",
+      "gender",
+      "dateOfBirth",
+      "street",
+      "postalCode",
+      "city",
+      "employmentStatus",
+      "chronicConditionFlag",
+      "psychotherapyFlag",
+      "outpatientTreatment",
+      "medicationOngoing",
+      "heightCm",
+      "identityDocumentCountry"
+    ],
+    "disagreements": [
+      "phoneNumber",
+      "grossAnnualIncome",
+      "identityDocumentNumber"
+    ],
+    "ocrUnmapped": [
+      "residenceGermany",
+      "inpatientTreatmentFlag",
+      "dentalTreatmentFlag",
+      "spinalHistory",
+      "allergyFlag",
+      "weightKg",
+      "tariffBenefitLevel",
+      "deductible",
+      "priorAdverseDecision"
+    ]
+  }
+}

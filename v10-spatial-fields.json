@@ -1,0 +1,6 @@
+{
+  "chronicConditionFlag": false,
+  "inpatientTreatmentFlag": true,
+  "psychotherapyFlag": true,
+  "outpatientTreatment": true
+}

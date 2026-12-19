@@ -1,0 +1,19 @@
+
+=== Running vision-only ===
+{
+  "input_tokens": 3176,
+  "cached_input_tokens": 2072,
+  "output_tokens": 29592,
+  "total_tokens": 32768,
+  "duration_seconds": 1107.86,
+  "thinking_characters": 114865,
+  "json_valid": false,
+  "done_reason": "length",
+  "weightKg": null,
+  "allergyFlag": null,
+  "gender": null,
+  "grossAnnualIncome": null,
+  "review": null
+}
+
+=== Running vision-plus-ocr ===

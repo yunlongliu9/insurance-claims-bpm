@@ -1,0 +1,10 @@
+{
+  "duration_seconds": 123.25,
+  "input_tokens": 4123,
+  "output_tokens": 4096,
+  "done_reason": "length",
+  "thinking_characters": 10571,
+  "json_valid": false,
+  "weightKg": null,
+  "allergyFlag": null
+}

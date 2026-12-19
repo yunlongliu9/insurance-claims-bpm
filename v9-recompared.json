@@ -1,0 +1,149 @@
+{
+  "data": {
+    "name": "Hans Müller",
+    "gender": "male",
+    "phoneNumber": "+4917678233055",
+    "dateOfBirth": "03.04.·1948",
+    "street": "Hauptstraße 12",
+    "postalCode": "91052",
+    "city": "Erlangen",
+    "residenceGermany": null,
+    "employmentStatus": "EMPLOYED",
+    "grossAnnualIncome": 15600,
+    "chronicConditionFlag": null,
+    "inpatientTreatmentFlag": null,
+    "psychotherapyFlag": null,
+    "outpatientTreatment": null,
+    "dentalTreatmentFlag": null,
+    "spinalHistory": null,
+    "allergyFlag": null,
+    "medicationOngoing": true,
+    "heightCm": 170,
+    "weightKg": null,
+    "tariffBenefitLevel": null,
+    "deductible": null,
+    "priorAdverseDecision": null,
+    "identityDocumentNumber": "EJP469020",
+    "identityDocumentCountry": "DE"
+  },
+  "ocrRaw": {
+    "dateOfBirth": "03.04.·1948",
+    "street": "Hauptstraße 12",
+    "postalCode": "91052",
+    "city": "Erlangen",
+    "gender": "m",
+    "phoneNumber": "+491767823 3055",
+    "employmentStatus": "Ja.",
+    "grossAnnualIncome": "15600",
+    "medicationOngoing": "Ja",
+    "heightCm": "170",
+    "weightKg": "5958",
+    "identityDocumentNumber": "EJP469020",
+    "identityDocumentCountry": "DE"
+  },
+  "review": [
+    {
+      "field": "weightKg",
+      "reason": "OCR_VALUE_UNPARSABLE",
+      "ocrRaw": "5958"
+    },
+    {
+      "field": "residenceGermany",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "chronicConditionFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "inpatientTreatmentFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "psychotherapyFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "outpatientTreatment",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "dentalTreatmentFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "spinalHistory",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "allergyFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "tariffBenefitLevel",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "deductible",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "priorAdverseDecision",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "phoneNumber",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "+4917678233055",
+      "aiValue": "+49 176 7823 3055",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "grossAnnualIncome",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": 15600,
+      "aiValue": "15000",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "identityDocumentNumber",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "EJP469020",
+      "aiValue": "EJP 969 020",
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "comparison": {
+    "agreements": [
+      "name",
+      "gender",
+      "dateOfBirth",
+      "street",
+      "postalCode",
+      "city",
+      "employmentStatus",
+      "medicationOngoing",
+      "heightCm",
+      "identityDocumentCountry"
+    ],
+    "disagreements": [
+      "phoneNumber",
+      "grossAnnualIncome",
+      "identityDocumentNumber"
+    ],
+    "ocrUnmapped": [
+      "residenceGermany",
+      "chronicConditionFlag",
+      "inpatientTreatmentFlag",
+      "psychotherapyFlag",
+      "outpatientTreatment",
+      "dentalTreatmentFlag",
+      "spinalHistory",
+      "allergyFlag",
+      "weightKg",
+      "tariffBenefitLevel",
+      "deductible",
+      "priorAdverseDecision"
+    ]
+  }
+}

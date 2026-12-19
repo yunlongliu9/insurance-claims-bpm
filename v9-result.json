@@ -1,0 +1,211 @@
+{
+  "data": {
+    "name": "Hans Müller",
+    "gender": "male",
+    "phoneNumber": "+4917678233055",
+    "dateOfBirth": "03.04.·1948",
+    "street": "Hauptstraße 12",
+    "postalCode": "91052",
+    "city": "Erlangen",
+    "residenceGermany": null,
+    "employmentStatus": "EMPLOYED",
+    "grossAnnualIncome": 15600,
+    "chronicConditionFlag": null,
+    "inpatientTreatmentFlag": null,
+    "psychotherapyFlag": null,
+    "outpatientTreatment": null,
+    "dentalTreatmentFlag": null,
+    "spinalHistory": null,
+    "allergyFlag": null,
+    "medicationOngoing": true,
+    "heightCm": 170,
+    "weightKg": null,
+    "tariffBenefitLevel": null,
+    "deductible": null,
+    "priorAdverseDecision": null,
+    "identityDocumentNumber": "EJP469020",
+    "identityDocumentCountry": "DE"
+  },
+  "ocrRaw": {
+    "dateOfBirth": "03.04.·1948",
+    "street": "Hauptstraße 12",
+    "postalCode": "91052",
+    "city": "Erlangen",
+    "gender": "m",
+    "phoneNumber": "+491767823 3055",
+    "employmentStatus": "Ja.",
+    "grossAnnualIncome": "15600",
+    "medicationOngoing": "Ja",
+    "heightCm": "170",
+    "weightKg": "5958",
+    "identityDocumentNumber": "EJP469020",
+    "identityDocumentCountry": "DE"
+  },
+  "review": [
+    {
+      "field": "weightKg",
+      "reason": "OCR_VALUE_UNPARSABLE",
+      "ocrRaw": "5958"
+    },
+    {
+      "field": "residenceGermany",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "chronicConditionFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "inpatientTreatmentFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "psychotherapyFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "outpatientTreatment",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "dentalTreatmentFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "spinalHistory",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "allergyFlag",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "tariffBenefitLevel",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "deductible",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "priorAdverseDecision",
+      "reason": "OCR_FIELD_NOT_MAPPED"
+    },
+    {
+      "field": "gender",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "male",
+      "aiValue": "m",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "dateOfBirth",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "03.04.·1948",
+      "aiValue": "03.04.1948",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "residenceGermany",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "employmentStatus",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "EMPLOYED",
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "grossAnnualIncome",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": 15600,
+      "aiValue": "15000",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "chronicConditionFlag",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "nein",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "inpatientTreatmentFlag",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "psychotherapyFlag",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "outpatientTreatment",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "dentalTreatmentFlag",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "spinalHistory",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "nein",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "allergyFlag",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "Ja nein",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "medicationOngoing",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": true,
+      "aiValue": "Ja",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "heightCm",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": 170,
+      "aiValue": "170",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "weightKg",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": null,
+      "aiValue": "59.58",
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "field": "identityDocumentNumber",
+      "reason": "OCR_AI_DISAGREEMENT",
+      "ocrValue": "EJP469020",
+      "aiValue": "EJP 969 020",
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "aiCompleted": true,
+  "aiDurationSeconds": 45.79,
+  "aiDoneReason": "stop",
+  "aiOutputTokens": 1360
+}

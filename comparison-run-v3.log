@@ -1,0 +1,58 @@
+
+=== Running vision-only ===
+{
+  "input_tokens": 3164,
+  "cached_input_tokens": 2072,
+  "output_tokens": 2362,
+  "total_tokens": 5526,
+  "duration_seconds": 65.68,
+  "thinking_characters": 4443,
+  "json_valid": true,
+  "done_reason": "stop",
+  "weightKg": 58,
+  "allergyFlag": null,
+  "gender": "male",
+  "grossAnnualIncome": 15600,
+  "review": [
+    {
+      "field": "weightKg",
+      "raw": "5958",
+      "reason": "OCR显示5958，图像中59被划掉、58有效"
+    },
+    {
+      "field": "allergyFlag",
+      "raw": "Ja nein",
+      "reason": "OCR显示Ja nein，图像无法明确判断最终选择"
+    }
+  ]
+}
+
+=== Running vision-plus-ocr ===
+{
+  "input_tokens": 3539,
+  "cached_input_tokens": 3158,
+  "output_tokens": 29229,
+  "total_tokens": 32768,
+  "duration_seconds": 1122.47,
+  "thinking_characters": 78875,
+  "json_valid": false,
+  "done_reason": "length",
+  "weightKg": null,
+  "allergyFlag": null,
+  "gender": null,
+  "grossAnnualIncome": null,
+  "review": null
+}
+
+========== COMPARISON ==========
+Metric                       Vision   Vision+OCR
+input_tokens                   3164         3539
+output_tokens                  2362        29229
+total_tokens                   5526        32768
+duration_seconds              65.68      1122.47
+thinking_characters            4443        78875
+json_valid                     True        False
+weightKg                         58         None
+allergyFlag                    None         None
+
+Saved comparison.json and model outputs.

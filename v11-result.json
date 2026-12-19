@@ -1,0 +1,578 @@
+{
+  "engine": "Apple Vision",
+  "mapper": "dynamic-v11",
+  "fields": {
+    "name": {
+      "value": null,
+      "status": "REVIEW",
+      "reason": "MULTIPLE_LABELS",
+      "evidence": []
+    },
+    "dateOfBirth": {
+      "value": null,
+      "status": "UNMAPPED",
+      "reason": "NO_VALID_ANSWER",
+      "evidence": [
+        {
+          "questionRaw": "Geburtsdatum: 03.04.·1948",
+          "questionBox": {
+            "x": 0.16964259471719145,
+            "y": 0.7655136178638244,
+            "width": 0.34690007918920274,
+            "height": 0.03581902797405534
+          }
+        }
+      ]
+    },
+    "street": {
+      "value": null,
+      "status": "REVIEW",
+      "reason": "MULTIPLE_ANSWER_CANDIDATES",
+      "evidence": [
+        {
+          "questionRaw": "Straße:",
+          "questionBox": {
+            "x": 0.1588144763808525,
+            "y": 0.7323500708880453,
+            "width": 0.1067896525065104,
+            "height": 0.029485904253446105
+          },
+          "answerRaw": "EJP469020",
+          "answerBox": {
+            "x": 0.8120155052555746,
+            "y": 0.7354651164302173,
+            "width": 0.129844958965595,
+            "height": 0.02325581403879018
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 1.0
+        },
+        {
+          "questionRaw": "Straße:",
+          "questionBox": {
+            "x": 0.1588144763808525,
+            "y": 0.7323500708880453,
+            "width": 0.1067896525065104,
+            "height": 0.029485904253446105
+          },
+          "answerRaw": "Hauptstraße 12",
+          "answerBox": {
+            "x": 0.3157165951178121,
+            "y": 0.7276124228576808,
+            "width": 0.17864432701697713,
+            "height": 0.031693759331336446
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9504
+        }
+      ]
+    },
+    "postalCode": {
+      "value": "91052",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "PLZ",
+          "questionBox": {
+            "x": 0.16085271367670226,
+            "y": 0.7034883721880532,
+            "width": 0.05620154845408906,
+            "height": 0.020348836825444194
+          },
+          "answerRaw": "91052",
+          "answerBox": {
+            "x": 0.3100775203177325,
+            "y": 0.7034883728078456,
+            "width": 0.07945736127021985,
+            "height": 0.02180232451512265
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9901
+        }
+      ]
+    },
+    "city": {
+      "value": "Erlangen",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Ort",
+          "questionBox": {
+            "x": 0.15697674515005378,
+            "y": 0.6715116278643258,
+            "width": 0.054263564867851055,
+            "height": 0.02325581403879018
+          },
+          "answerRaw": "Erlangen",
+          "answerBox": {
+            "x": 0.304263566586604,
+            "y": 0.6598837212138853,
+            "width": 0.10465116256322615,
+            "height": 0.031976743844839284
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9009
+        }
+      ]
+    },
+    "gender": {
+      "value": null,
+      "status": "UNMAPPED",
+      "reason": "LABEL_NOT_FOUND",
+      "evidence": []
+    },
+    "phoneNumber": {
+      "value": "+4917678233055",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Telefonmimmer : +491767823 3055",
+          "questionBox": {
+            "x": 0.14922480777138344,
+            "y": 0.601744186052403,
+            "width": 0.4108527159079527,
+            "height": 0.030523256155160827
+          },
+          "answerRaw": "+491767823 3055",
+          "answerBox": {
+            "x": 0.14922480777138344,
+            "y": 0.601744186052403,
+            "width": 0.4108527159079527,
+            "height": 0.030523256155160827
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 1.0
+        }
+      ]
+    },
+    "residenceGermany": {
+      "value": null,
+      "status": "UNMAPPED",
+      "reason": "LABEL_NOT_FOUND",
+      "evidence": []
+    },
+    "employmentStatus": {
+      "value": "Ja.",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Beschäftigngsstatus: Ja.",
+          "questionBox": {
+            "x": 0.13888889365047974,
+            "y": 0.5041666660416666,
+            "width": 0.3277777647360777,
+            "height": 0.03766025763291592
+          },
+          "answerRaw": "Ja.",
+          "answerBox": {
+            "x": 0.13888889365047974,
+            "y": 0.5041666660416666,
+            "width": 0.3277777647360777,
+            "height": 0.03766025763291592
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 1.0
+        }
+      ]
+    },
+    "grossAnnualIncome": {
+      "value": 15600,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Bricto jahres einkommen (t):",
+          "questionBox": {
+            "x": 0.14290033942424873,
+            "y": 0.4626931588448857,
+            "width": 0.3477165026542468,
+            "height": 0.037449055451613145
+          },
+          "answerRaw": "15600",
+          "answerBox": {
+            "x": 0.5174418612631342,
+            "y": 0.4825581400444493,
+            "width": 0.06395348768967846,
+            "height": 0.0174418596120981
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.8655
+        }
+      ]
+    },
+    "chronicConditionFlag": {
+      "value": false,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Chronische. Erkrankung ?",
+          "questionBox": {
+            "x": 0.05608403965912994,
+            "y": 0.3498330810321706,
+            "width": 0.28899471576397234,
+            "height": 0.04306639524606559
+          },
+          "answerRaw": "nein",
+          "answerBox": {
+            "x": 0.47286821720616307,
+            "y": 0.37354651196518485,
+            "width": 0.054263564867851055,
+            "height": 0.020348836825444194
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.8315
+        }
+      ]
+    },
+    "inpatientTreatmentFlag": {
+      "value": true,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Stationäre Behandlung?",
+          "questionBox": {
+            "x": 0.04063094411144798,
+            "y": 0.3136815470133203,
+            "width": 0.31408695318760016,
+            "height": 0.04414853316086986
+          },
+          "answerRaw": "Ja",
+          "answerBox": {
+            "x": 0.46705426382928134,
+            "y": 0.3037790698970787,
+            "width": 0.038759688841990936,
+            "height": 0.020348836825444083
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.7027
+        }
+      ]
+    },
+    "psychotherapyFlag": {
+      "value": true,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Psychotherpie ?",
+          "questionBox": {
+            "x": 0.042184055463116044,
+            "y": 0.2891969034186168,
+            "width": 0.19857762654622396,
+            "height": 0.037885264249948314
+          },
+          "answerRaw": "Ja",
+          "answerBox": {
+            "x": 0.46705426382928134,
+            "y": 0.3037790698970787,
+            "width": 0.038759688841990936,
+            "height": 0.020348836825444083
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9207
+        }
+      ]
+    },
+    "outpatientTreatment": {
+      "value": true,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Ambulante Behandlung?",
+          "questionBox": {
+            "x": 0.038614912279838876,
+            "y": 0.2537064062512111,
+            "width": 0.31036707560221355,
+            "height": 0.040552304341242906
+          },
+          "answerRaw": "Ja",
+          "answerBox": {
+            "x": 0.4689922486658642,
+            "y": 0.2761627908273112,
+            "width": 0.0348837192241962,
+            "height": 0.020348836825444194
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.8315
+        }
+      ]
+    },
+    "dentalTreatmentFlag": {
+      "value": true,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Stationäre Behandlung?",
+          "questionBox": {
+            "x": 0.04063094411144798,
+            "y": 0.3136815470133203,
+            "width": 0.31408695318760016,
+            "height": 0.04414853316086986
+          },
+          "answerRaw": "Ja",
+          "answerBox": {
+            "x": 0.46705426382928134,
+            "y": 0.3037790698970787,
+            "width": 0.038759688841990936,
+            "height": 0.020348836825444083
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.7027
+        }
+      ]
+    },
+    "spinalHistory": {
+      "value": false,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Wirbelsäulen erkrankung",
+          "questionBox": {
+            "x": 0.024027161559718936,
+            "y": 0.17342636872903627,
+            "width": 0.3012667729304387,
+            "height": 0.05128987202277557
+          },
+          "answerRaw": "nein",
+          "answerBox": {
+            "x": 0.4534883714112954,
+            "y": 0.1933139534965551,
+            "width": 0.0600775205172025,
+            "height": 0.018895349135765627
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9497
+        }
+      ]
+    },
+    "allergyFlag": {
+      "value": null,
+      "status": "REVIEW",
+      "reason": "LOW_MAPPING_CONFIDENCE",
+      "evidence": [
+        {
+          "questionRaw": "Alegien?",
+          "questionBox": {
+            "x": 0.014663536250544368,
+            "y": 0.12644369862107074,
+            "width": 0.16447137685922475,
+            "height": 0.056705625240619395
+          },
+          "answerRaw": "nein",
+          "answerBox": {
+            "x": 0.4534883714112954,
+            "y": 0.1933139534965551,
+            "width": 0.0600775205172025,
+            "height": 0.018895349135765627
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.3459
+        }
+      ]
+    },
+    "medicationOngoing": {
+      "value": null,
+      "status": "UNMAPPED",
+      "reason": "NO_VALID_ANSWER",
+      "evidence": [
+        {
+          "questionRaw": "pegelmäßige medikamentenennahme? Ja",
+          "questionBox": {
+            "x": 0.01356589413081275,
+            "y": 0.08846153864953821,
+            "width": 0.498062016413762,
+            "height": 0.04961985624753518
+          }
+        }
+      ]
+    },
+    "heightCm": {
+      "value": 170,
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Körpergrößelem",
+          "questionBox": {
+            "x": 0.5988372106107952,
+            "y": 0.8139534884558499,
+            "width": 0.1782945681840945,
+            "height": 0.030523256155160716
+          },
+          "answerRaw": "170",
+          "answerBox": {
+            "x": 0.8294001141853997,
+            "y": 0.8225990587104055,
+            "width": 0.04081217447916663,
+            "height": 0.017592580501849864
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9703
+        }
+      ]
+    },
+    "weightKg": {
+      "value": null,
+      "status": "REVIEW",
+      "reason": "LOW_MAPPING_CONFIDENCE",
+      "evidence": [
+        {
+          "questionRaw": "körpergewicht kg,",
+          "questionBox": {
+            "x": 0.5978865595038192,
+            "y": 0.784997930296915,
+            "width": 0.1736006125425681,
+            "height": 0.028738193328563977
+          },
+          "answerRaw": "170",
+          "answerBox": {
+            "x": 0.8294001141853997,
+            "y": 0.8225990587104055,
+            "width": 0.04081217447916663,
+            "height": 0.017592580501849864
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.5633
+        }
+      ]
+    },
+    "identityDocumentNumber": {
+      "value": "EJP469020",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Answermummer.",
+          "questionBox": {
+            "x": 0.5988372119948007,
+            "y": 0.7325581397869743,
+            "width": 0.16085270612667768,
+            "height": 0.0174418596120981
+          },
+          "answerRaw": "EJP469020",
+          "answerBox": {
+            "x": 0.8120155052555746,
+            "y": 0.7354651164302173,
+            "width": 0.129844958965595,
+            "height": 0.02325581403879018
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9207
+        }
+      ]
+    },
+    "identityDocumentCountry": {
+      "value": "DE",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Aussellungsland",
+          "questionBox": {
+            "x": 0.6002321646505583,
+            "y": 0.6914720098589835,
+            "width": 0.16581473717322726,
+            "height": 0.032753654626699547
+          },
+          "answerRaw": "DE",
+          "answerBox": {
+            "x": 0.8410852711388076,
+            "y": 0.7049418606162638,
+            "width": 0.040697674873547696,
+            "height": 0.02325581403879018
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.8811
+        }
+      ]
+    },
+    "tariffBenefitLevel": {
+      "value": "C. Kompertine Angabe",
+      "status": "MAPPED",
+      "reason": null,
+      "evidence": [
+        {
+          "questionRaw": "Versicherungsantrag",
+          "questionBox": {
+            "x": 0.1699158224049109,
+            "y": 0.8605272994762752,
+            "width": 0.2220355694110577,
+            "height": 0.027988991370567873
+          },
+          "answerRaw": "C. Kompertine Angabe",
+          "answerBox": {
+            "x": 0.5890779561167824,
+            "y": 0.8616110501133183,
+            "width": 0.23851075783754005,
+            "height": 0.031138365085308317
+          },
+          "ocrConfidence": 1,
+          "mappingScore": 0.9637
+        }
+      ]
+    },
+    "deductible": {
+      "value": null,
+      "status": "UNMAPPED",
+      "reason": "LABEL_NOT_FOUND",
+      "evidence": []
+    },
+    "priorAdverseDecision": {
+      "value": null,
+      "status": "UNMAPPED",
+      "reason": "LABEL_NOT_FOUND",
+      "evidence": []
+    }
+  },
+  "review": [
+    {
+      "field": "name",
+      "reason": "MULTIPLE_LABELS"
+    },
+    {
+      "field": "dateOfBirth",
+      "reason": "NO_VALID_ANSWER"
+    },
+    {
+      "field": "street",
+      "reason": "MULTIPLE_ANSWER_CANDIDATES"
+    },
+    {
+      "field": "gender",
+      "reason": "LABEL_NOT_FOUND"
+    },
+    {
+      "field": "residenceGermany",
+      "reason": "LABEL_NOT_FOUND"
+    },
+    {
+      "field": "allergyFlag",
+      "reason": "LOW_MAPPING_CONFIDENCE"
+    },
+    {
+      "field": "medicationOngoing",
+      "reason": "NO_VALID_ANSWER"
+    },
+    {
+      "field": "weightKg",
+      "reason": "LOW_MAPPING_CONFIDENCE"
+    },
+    {
+      "field": "deductible",
+      "reason": "LABEL_NOT_FOUND"
+    },
+    {
+      "field": "priorAdverseDecision",
+      "reason": "LABEL_NOT_FOUND"
+    }
+  ]
+}

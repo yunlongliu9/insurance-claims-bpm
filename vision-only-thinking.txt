@@ -1,0 +1,148 @@
+<think>
+用户现在需要处理德国手写医疗保险申请表的JSON提取。首先，我需要仔细分析图像中的手写内容，按照任务要求提取每个字段。
+
+首先看A部分：个人信息。Vorname是Hans，Nachname是Müller，所以name应该是"Hans Müller"。Geschlecht是m，所以gender是"male"。Geburtsdatum是03.04.1948，注意日期格式是DD.MM.YYYY，所以dateOfBirth是"03.04.1948"。Straße是Hauptstraße 12，street就是"Hauptstraße 12"。PLZ是91052，postalCode是"91052"。Ort是Erlangen，city是"Erlangen"。Telefonnummer是+49 176 7823 3055，但要注意前导零，这里电话号码是+4917678233055，所以phoneNumber是"+4917678233055"。Wohnsitz in Deutschland是Erlangen Ja，所以residenceGermany是"Ja"。Beschäftigungsstatus是Ja，employmentStatus是"EMPLOYED"。Bruttojahreseinkommen是15600，grossAnnualIncome是15600（整数）。
+
+然后C部分：身体信息。Körpergröße是170，heightCm是170。Körpergewicht是59.58？但看图像，Körpergewicht那里写的是59 58，可能有涂改。仔细看，Körpergewicht (kg) 旁边有59和58，但可能59被划掉，58是新的？或者OCR显示5958，但图像中可能59被划掉，58是有效值。根据规则，如果OCR是5958，图像显示59划掉、58有效，则weightKg为58。这里需要确认：图像中Körpergewicht (kg) 位置，手写是59 58，可能59被划掉，58是新值。所以weightKg应该是58，但需要记录review。不过任务中说，如果OCR与图像冲突，只检查冲突字段。这里OCR可能显示5958，但图像中59被划掉，58有效，所以weightKg是58，review记录。
+
+BMI是optional，但图像中没有填写，所以null。
+
+Ausweisnummer是EJP 969 020，但图像中是EJP 969 020，所以identityDocumentNumber是"EJP 969 020"。Ausstellungsland是DE，identityDocumentCountry是"DE"。
+
+Datum是01/01/2021，但日期格式需要DD.MM.YYYY，所以是"01.01.2021"。
+
+B部分：健康信息。Chronische Erkrankung? 是nein，所以chronicConditionFlag是false。Stationäre Behandlung? 是Ja，inpatientTreatmentFlag是true。Psychotherapie? 是Ja，psychotherapyFlag是true。Ambulante Behandlung? 是Ja，outpatientTreatment是true。Zahnärztliche Behandlung? 是Ja，dentalTreatmentFlag是true。Wirbelsäulenerkrankung? 是nein，spinalHistory是false。Allergien? 是Ja nein，但图像中可能有涂改，需要看。图像中Allergien? 旁边写的是Ja nein，可能有划掉，但不确定。根据规则，如果OCR是Ja nein，图像无法明确判断，则allergyFlag为null，并记录review。这里需要确认：图像中Allergien? 位置，手写是Ja nein，可能Ja被划掉，nein是新的？或者不确定。根据示例，如果OCR为Ja nein，图像无法明确判断，则allergyFlag为null。所以这里allergyFlag是null，review记录。
+
+Regelmäßige Medikamenteneinnahme? 是Ja，medicationOngoing是true。
+
+现在检查每个字段：
+
+name: Vorname + Nachname = "Hans Müller" → 正确。
+
+gender: Geschlecht (m) → "male"。
+
+phoneNumber: Telefonnummer +49 176 7823 3055 → 保留前导零，所以"+4917678233055"。
+
+dateOfBirth: 03.04.1948 → 正确。
+
+street: Hauptstraße 12 → 正确。
+
+postalCode: 91052 → 正确。
+
+city: Erlangen → 正确。
+
+residenceGermany: Wohnsitz in Deutschland 是Erlangen Ja → "Ja"。
+
+employmentStatus: Beschäftigungsstatus Ja → "EMPLOYED"。
+
+grossAnnualIncome: 15600 → 整数，正确。
+
+chronicConditionFlag: Chronische Erkrankung? nein → false。
+
+inpatientTreatmentFlag: Stationäre Behandlung? Ja → true。
+
+psychotherapyFlag: Psychotherapie? Ja → true。
+
+outpatientTreatment: Ambulante Behandlung? Ja → true。
+
+dentalTreatmentFlag: Zahnärztliche Behandlung? Ja → true。
+
+spinalHistory: Wirbelsäulenerkrankung? nein → false。
+
+allergyFlag: Allergien? Ja nein → 图像中可能有涂改，无法明确判断，所以null，review记录。
+
+medicationOngoing: Regelmäßige Medikamenteneinnahme? Ja → true。
+
+heightCm: Körpergröße 170 → 170。
+
+weightKg: Körpergewicht 59.58？但图像中Körpergewicht (kg) 位置，手写是59 58，可能59被划掉，58是有效值。所以weightKg是58，但需要记录review。因为OCR可能显示5958，但图像中59被划掉，58有效，所以weightKg是58，review记录。
+
+tariffBenefitLevel: Tarif 没有填写，所以null。
+
+deductible: Selbstbeteiligung 没有填写，所以null。
+
+priorAdverseDecision: Frühere Ablehnung 没有填写，所以null。
+
+identityDocumentNumber: Ausweisnummer EJP 969 020 → "EJP 969 020"。
+
+identityDocumentCountry: Ausstellungsland DE → "DE"。
+
+现在检查review字段：
+
+- weightKg: OCR可能显示5958，但图像中59被划掉，58有效，所以weightKg是58，review记录。raw是"5958"，reason是"OCR显示5958，图像中59被划掉、58有效"。
+
+- allergyFlag: OCR显示Ja nein，图像无法明确判断，所以allergyFlag为null，review记录。raw是"Ja nein"，reason是"OCR显示Ja nein，图像无法明确判断最终选择"。
+
+其他字段没有冲突，所以不需要review。
+
+现在整理JSON：
+
+name: "Hans Müller"
+
+gender: "male"
+
+phoneNumber: "+4917678233055"
+
+dateOfBirth: "03.04.1948"
+
+street: "Hauptstraße 12"
+
+postalCode: "91052"
+
+city: "Erlangen"
+
+residenceGermany: "Ja"
+
+employmentStatus: "EMPLOYED"
+
+grossAnnualIncome: 15600
+
+chronicConditionFlag: false
+
+inpatientTreatmentFlag: true
+
+psychotherapyFlag: true
+
+outpatientTreatment: true
+
+dentalTreatmentFlag: true
+
+spinalHistory: false
+
+allergyFlag: null
+
+medicationOngoing: true
+
+heightCm: 170
+
+weightKg: 58
+
+tariffBenefitLevel: null
+
+deductible: null
+
+priorAdverseDecision: null
+
+identityDocumentNumber: "EJP 969 020"
+
+identityDocumentCountry: "DE"
+
+review: 两个条目，weightKg和allergyFlag。
+
+确认weightKg：图像中Körpergewicht (kg) 位置，手写是59 58，可能59被划掉，58是新值。所以weightKg是58，正确。
+
+allergyFlag：图像中Allergien? 位置，手写是Ja nein，可能有涂改，无法确定，所以null。
+
+其他字段都清晰，没有冲突。
+
+现在检查日期格式：dateOfBirth是03.04.1948，符合DD.MM.YYYY。
+
+grossAnnualIncome是15600，整数。
+
+heightCm和weightKg都是整数，正确。
+
+residenceGermany是"Ja"，正确。
+
+employmentStatus是"EMPLOYED"，正确。
+
+现在输出JSON。

@@ -1,0 +1,186 @@
+ollama run qwen3-vl:8b \
+"Bitte lies dieses Bild: /Users/yunlong/Desktop/handwrite1.png
+
+Du bist ein OCR-System für deutsche Versicherungsanträge.
+
+Aufgaben:
+1. Erkenne alle handschriftlichen Informationen.
+2. Extrahiere die Felder als JSON.
+3. Verwende null, wenn ein Wert nicht lesbar ist.
+4. Erfinde keine Informationen.
+
+Antworte ausschließlich mit gültigem JSON."
+Added image '/Users/yunlong/codes/insurance-claims-bpm/photos/handwrite1.png'
+
+--------------------------------
+
+ollama run qwen3-vl:8b \
+"Analysiere dieses Bild: /Users/yunlong/codes/insurance-claims-bpm/photos/handwrite1.png
+
+Extrahiere folgende Felder aus dem Versicherungsantrag:
+
+{
+  \"vorname\": null,
+  \"nachname\": null,
+  \"geburtsdatum\": null,
+  \"strasse\": null,
+  \"plz\": null,
+  \"ort\": null
+}
+
+Regeln:
+- Gib ausschließlich JSON zurück.
+- Übernimm die Angaben exakt aus dem Bild.
+- Verwende null für fehlende oder unleserliche Angaben.
+- Erfinde keine Daten."
+
+
+
+erst Ergebis:
+{
+  "Vorname": "Hans",
+  "Nachname": "Müller",
+  "Geburtsdatum": "03.04.X1948",
+  "Straße": "Hauptstraße 12",
+  "PLZ": "91052",
+  "Ort": "Erlangen"
+}
+becasue X is what i write wrong intentionally.
+So it is necessary to add one more test on the format.
++ OCR Accuracy（字符识别准确率）与 Semantic Correctness（语义正确性）不是同一个指标。
+- 我觉得是可以用提示词来让一个模型每次识别的时候都是按照xx.xx.xxxx的格式去识别,如果有杂物干扰,请用智能直接修复
+ollama run qwen3-vl:8b \
+"Analysiere dieses Bild: /Users/yunlong/codes/insurance-claims-bpm/photos/handwrite2.png
+
+Du bist ein intelligentes OCR-System für deutsche Versicherungsanträge.
+
+Extrahiere alle relevanten Angaben.
+
+Besondere Regeln für das Geburtsdatum:
+1. Das Zielformat ist immer TT.MM.JJJJ.
+2. Erkenne handschriftliche Korrekturen, durchgestrichene Zeichen und Radierungen.
+3. Ignoriere eindeutig gestrichene oder ausradierte Zeichen.
+4. Rekonstruiere das beabsichtigte Datum nur, wenn es aus dem Bild eindeutig erkennbar ist.
+5. Wenn das Datum nicht eindeutig rekonstruiert werden kann, gib null als normalisierten Wert zurück.
+6. Erfinde keine fehlenden Ziffern.
+
+Antworte ausschließlich mit gültigem JSON in dieser Struktur:
+
+{
+  \"vorname\": null,
+  \"nachname\": null,
+  \"geburtsdatum_raw\": null,
+  \"geburtsdatum_normalized\": null,
+  \"geburtsdatum_review_required\": false,
+  \"strasse\": null,
+  \"plz\": null,
+  \"ort\": null
+}"
+
+result:
+
+{
+  "vorname": "Hans",
+  "nachname": "Müller",
+  "geburtsdatum_raw": "03.04.X1948",
+  "geburtsdatum_normalized": "03.04.1948",
+  "geburtsdatum_review_required": false,
+  "strasse": "Hauptstraße 12",
+  "plz": "91052",
+  "ort": "Erlangen"
+}
+
+改了新的字段:
+
+cat > insurance-ocr-prompt.txt <<'EOF'
+Du bist ein multimodales Dokumentenverarbeitungssystem
+für deutsche private Krankenversicherungsanträge.
+
+AUFGABE
+Analysiere das gesamte handschriftliche Formular.
+Extrahiere alle relevanten Angaben aus allen Bereichen
+(A, B, C, D und E), soweit diese vorhanden sind.
+
+REGELN
+
+1. Lies das gesamte Dokument, nicht nur den oberen Bereich.
+2. Erkenne handschriftliche Korrekturen und Streichungen.
+3. Verwende den zuletzt eindeutig erkennbaren gültigen Eintrag.
+4. Bewahre bei korrigierten Feldern den ursprünglichen
+   sichtbaren Text in raw_fields auf.
+5. Erfinde keine fehlenden Informationen.
+6. Nicht vorhandene oder unleserliche Angaben sind null.
+7. Ja entspricht true, Nein entspricht false.
+8. Ein durchgestrichenes Ja mit anschließendem Nein
+   bedeutet false.
+9. Das Geburtsdatum muss als TT.MM.JJJJ normalisiert werden.
+   Entferne eindeutige Streichungsartefakte nur dann,
+   wenn das beabsichtigte Datum erkennbar ist.
+10. Telefonnummern, Ausweisnummern und Postleitzahlen
+    sind Zeichenketten.
+11. Berechne weder Alter noch BMI.
+    Diese Berechnungen übernimmt die Java-Anwendung.
+12. Unterschriften dürfen nicht als Vor- oder Nachname
+    interpretiert werden.
+13. Wenn eine Korrektur oder ein Feld mehrdeutig ist,
+    füge den Feldnamen zu review_fields hinzu.
+14. Gib ausschließlich gültiges JSON zurück,
+    ohne Markdown oder zusätzliche Erklärungen.
+
+FELDZUORDNUNG
+
+Vorname + Nachname -> name
+Geschlecht: m -> male, w -> female, d -> diverse
+Wohnsitz in Deutschland: Ja -> true, Nein -> false
+Beschäftigungsstatus:
+  Ja -> EMPLOYED
+  Nein -> null, falls kein genauer Status angegeben ist
+
+Chronische Erkrankung -> chronicConditionFlag
+Stationäre Behandlung -> inpatientTreatmentFlag
+Psychotherapie -> psychotherapyFlag
+Ambulante Behandlung -> outpatientTreatment
+Zahnärztliche Behandlung -> dentalTreatmentFlag
+Wirbelsäulenerkrankung -> spinalHistory
+Allergien -> allergyFlag
+Regelmäßige Medikamenteneinnahme -> medicationOngoing
+
+Gib das Ergebnis in folgender JSON-Struktur zurück:
+
+{
+  "name": null,
+  "gender": null,
+  "phoneNumber": null,
+  "dateOfBirth": null,
+  "residenceGermany": null,
+  "employmentStatus": null,
+  "grossAnnualIncome": null,
+
+  "chronicConditionFlag": null,
+  "inpatientTreatmentFlag": null,
+  "psychotherapyFlag": null,
+  "outpatientTreatment": null,
+  "dentalTreatmentFlag": null,
+  "spinalHistory": null,
+  "allergyFlag": null,
+  "medicationOngoing": null,
+
+  "heightCm": null,
+  "weightKg": null,
+
+  "tariffBenefitLevel": null,
+  "deductible": null,
+  "priorAdverseDecision": null,
+
+  "identityDocumentNumber": null,
+  "identityDocumentCountry": null,
+
+  "raw_fields": {},
+  "review_fields": []
+}
+
+WICHTIG:
+Extrahiere nur Werte, die tatsächlich im Bild stehen.
+Fehlende Angaben dürfen nicht automatisch auf false,
+STANDARD, 1000 oder andere Standardwerte gesetzt werden.
+EOF
