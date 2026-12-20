@@ -4,17 +4,17 @@
     <decisionTable id="DecisionTable_1t8td6a" hitPolicy="FIRST">
       <input id="Input_1" label="chronicCondition">
         <inputExpression id="InputExpression_1" typeRef="boolean">
-          <text>chronicCondition</text>
+          <text>chronicConditionFlag</text>
         </inputExpression>
       </input>
-      <input id="InputClause_1hgjrfd" label="inpatientTreatment">
+      <input id="InputClause_1hgjrfd" label="inpatientTreatmentFlag">
         <inputExpression id="LiteralExpression_1hldwkz" typeRef="boolean">
-          <text>inpatientTreatment</text>
+          <text>inpatientTreatmentFlag</text>
         </inputExpression>
       </input>
-      <input id="InputClause_18udgrl" label="psychotherapy">
+      <input id="InputClause_18udgrl" label="psychotherapyFlag">
         <inputExpression id="LiteralExpression_104dd25" typeRef="boolean">
-          <text>psychotherapy</text>
+          <text>psychotherapyFlag</text>
         </inputExpression>
       </input>
       <input id="InputClause_17ymptm" label="medicationOngoing">
@@ -27,9 +27,9 @@
           <text>outpatientTreatment</text>
         </inputExpression>
       </input>
-      <input id="InputClause_1rv9jaa" label="dentalTreatment">
+      <input id="InputClause_1rv9jaa" label="dentalTreatmentFlag">
         <inputExpression id="LiteralExpression_1w05uc9" typeRef="boolean">
-          <text>dentalTreatment</text>
+          <text>dentalTreatmentFlag</text>
         </inputExpression>
       </input>
       <input id="InputClause_10wm0yj" label="spinalHistory">

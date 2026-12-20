@@ -4,7 +4,8 @@
     <decisionTable id="DecisionTable_1snuqyf" hitPolicy="COLLECT">
       <input id="Input_1" label="dentalTreatmentFlag" biodi:width="192">
         <inputExpression id="InputExpression_1" typeRef="boolean">
-          <text>dentalTreatmentFlag</text>
+          <text>dentalTreatmentFlag
+</text>
         </inputExpression>
       </input>
       <input id="InputClause_1vproaw" label="chronicConditionFlag">
@@ -464,7 +465,7 @@
           <text></text>
         </inputEntry>
         <inputEntry id="UnaryTests_0r3clu1">
-          <text>"employee"</text>
+          <text>"employed"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_0evulkv">
           <text></text>
