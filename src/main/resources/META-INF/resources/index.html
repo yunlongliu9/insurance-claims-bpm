@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Insurance Application</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f4f6f8;
+      color: #1f2933;
+      margin: 0;
+      padding: 32px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    p.intro { color: #52606d; margin-top: -8px; }
+    fieldset {
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      margin: 20px 0;
+      padding: 16px 20px 8px;
+    }
+    legend { font-weight: 600; padding: 0 6px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+    .full { grid-column: 1 / -1; }
+    [hidden] { display: none !important; }
+    label.field { display: flex; flex-direction: column; font-size: 0.9rem; gap: 4px; }
+    input[type=text], input[type=tel], input[type=date], input[type=number], select {
+      padding: 8px 10px;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input:invalid:not(:placeholder-shown) { border-color: #d64545; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-bottom: 8px; }
+    .checks label { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; }
+    .hint { color: #7b8794; font-size: 0.8rem; }
+    .buttons { display: flex; gap: 12px; margin-top: 8px; }
+    button {
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button[type=submit] { background: #2563eb; color: #fff; }
+    button[type=submit]:disabled { background: #93b4f5; cursor: wait; }
+    button.secondary { background: #e4e7eb; color: #1f2933; }
+    #result { margin-top: 20px; padding: 14px 16px; border-radius: 6px; display: none; white-space: pre-wrap; }
+    #result.ok { display: block; background: #e3f9e5; color: #1f5f2b; }
+    #result.error { display: block; background: #fde8e8; color: #8a1c1c; }
+    @media (max-width: 600px) {
+      .grid, .checks { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Health Insurance Application</h1>
+  <p class="intro">Please fill in all fields. Fields marked with a hint have a required format.</p>
+
+  <form id="applicationForm" novalidate>
+
+    <!-- 1. Personal details -->
+    <fieldset>
+      <legend>Personal details</legend>
+      <div class="grid">
+        <label class="field full">Full name
+          <input type="text" name="name" required placeholder=" "
+                 pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+( [A-Za-zÀ-ÖØ-öø-ÿ]+)*">
+          <span class="hint">Letters and single spaces only, e.g. Anna Schneider</span>
+        </label>
+
+        <label class="field">Date of birth
+          <input type="text" name="dateOfBirth" required placeholder="DD.MM.YYYY"
+                 inputmode="numeric" maxlength="10" autocomplete="bday">
+          <span class="hint">Day.Month.Year, e.g. 17.08.1992</span>
+        </label>
+
+        <label class="field">Gender
+          <select name="gender" required>
+            <option value="">Please select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="diverse">Diverse</option>
+          </select>
+        </label>
+
+        <label class="field full">Street and house number
+          <input type="text" name="street" required placeholder=" ">
+        </label>
+
+        <label class="field">Postal code
+          <input type="text" name="postalCode" required placeholder=" " pattern="[0-9]{3,10}">
+          <span class="hint">Digits only, e.g. 90402</span>
+        </label>
+
+        <label class="field">City
+          <input type="text" name="city" required placeholder=" "
+                 pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+( [A-Za-zÀ-ÖØ-öø-ÿ]+)*">
+        </label>
+
+        <label class="field full">Phone number
+          <input type="tel" name="phoneNumber" required placeholder=" " pattern="\+[1-9][0-9]{1,14}">
+          <span class="hint">International format without spaces, e.g. +4915123456789</span>
+        </label>
+
+        <label class="field">ID document number
+          <input type="text" name="identityDocumentNumber" required placeholder=" " pattern="[A-Za-z0-9]+">
+          <span class="hint">Letters and digits only. Also used as the process business key, so it must be unique.</span>
+        </label>
+
+        <label class="field">ID document country
+          <input type="text" name="identityDocumentCountry" required placeholder=" "
+                 pattern="[A-Za-z]{2}" maxlength="2" value="DE">
+          <span class="hint">2-letter country code, e.g. DE</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 2. Eligibility -->
+    <fieldset>
+      <legend>Residence and employment</legend>
+      <div class="grid">
+        <label class="field">Employment status
+          <select name="employmentStatus" required>
+            <option value="">Please select</option>
+            <option value="EMPLOYED">Employed</option>
+            <option value="SELF_EMPLOYED">Self-employed</option>
+            <option value="UNEMPLOYED">Unemployed</option>
+            <option value="STUDENT">Student</option>
+            <option value="RETIRED">Retired</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+
+        <label class="field" id="employmentOtherField" hidden>Please specify
+          <input type="text" name="employmentStatusOther" maxlength="100" placeholder=" ">
+          <span class="hint">e.g. civil servant, parental leave</span>
+        </label>
+
+        <label class="field">Gross annual income (EUR)
+          <input type="number" name="grossAnnualIncome" required min="0" step="1" placeholder=" ">
+        </label>
+      </div>
+      <div class="checks" style="margin-top: 12px;">
+        <label><input type="checkbox" name="residenceGermany" checked> I live in Germany</label>
+      </div>
+    </fieldset>
+
+    <!-- 3. Health -->
+    <fieldset>
+      <legend>Health information</legend>
+      <p class="hint">Tick every statement that applies to you (last 5 years).</p>
+      <div class="checks">
+        <label><input type="checkbox" name="chronicConditionFlag"> Chronic condition</label>
+        <label><input type="checkbox" name="inpatientTreatmentFlag"> Inpatient (hospital) treatment</label>
+        <label><input type="checkbox" name="outpatientTreatment"> Outpatient treatment</label>
+        <label><input type="checkbox" name="psychotherapyFlag"> Psychotherapy</label>
+        <label><input type="checkbox" name="dentalTreatmentFlag"> Ongoing or planned dental treatment</label>
+        <label><input type="checkbox" name="spinalHistory"> Back or spine problems</label>
+        <label><input type="checkbox" name="allergyFlag"> Allergies</label>
+        <label><input type="checkbox" name="medicationOngoing"> Regular medication</label>
+      </div>
+      <div class="grid" style="margin-top: 12px;">
+        <label class="field">Height (cm)
+          <input type="number" name="heightCm" required min="50" max="250" step="1" placeholder=" ">
+        </label>
+        <label class="field">Weight (kg)
+          <input type="number" name="weightKg" required min="20" max="300" step="1" placeholder=" ">
+        </label>
+        <div class="full hint" id="bmiPreview">BMI: –</div>
+      </div>
+    </fieldset>
+
+    <!-- 4. Insurance plan -->
+    <fieldset>
+      <legend>Insurance plan</legend>
+      <div class="grid">
+        <label class="field">Coverage level
+          <!-- values must match the DMN tables (manualReviewRules / evaluateRequirements check "premium") -->
+          <select name="tariffBenefitLevel" required>
+            <option value="">Please select</option>
+            <option value="basic">Basic</option>
+            <option value="standard">Standard</option>
+            <option value="premium">Premium</option>
+          </select>
+        </label>
+
+        <label class="field">Annual deductible (EUR)
+          <select name="deductible" required>
+            <option value="">Please select</option>
+            <option value="0">0</option>
+            <option value="300">300</option>
+            <option value="500">500</option>
+            <option value="1000">1,000</option>
+            <option value="1500">1,500</option>
+            <option value="2500">2,500</option>
+          </select>
+          <span class="hint">Amount you pay yourself each year before the insurer pays</span>
+        </label>
+      </div>
+      <div class="checks" style="margin-top: 12px;">
+        <label class="full"><input type="checkbox" name="priorAdverseDecision">
+          An insurer has previously declined my application or accepted it only with a surcharge or exclusion</label>
+      </div>
+    </fieldset>
+
+    <div class="buttons">
+      <button type="submit" id="submitBtn">Submit application</button>
+    </div>
+    <div class="buttons">
+      <span class="hint" style="align-self: center;">Fill test data:</span>
+      <button type="button" class="secondary" data-preset="standard">Standard acceptance</button>
+      <button type="button" class="secondary" data-preset="manual">Manual underwriting</button>
+      <button type="button" class="secondary" data-preset="notEligible">Not eligible</button>
+    </div>
+  </form>
+
+  <div id="result"></div>
+</main>
+
+<script>
+  const form = document.getElementById('applicationForm');
+  const result = document.getElementById('result');
+  const submitBtn = document.getElementById('submitBtn');
+  const bmiPreview = document.getElementById('bmiPreview');
+
+  // ---------------------------------------------------------------------------
+  // Date of birth in German format DD.MM.YYYY
+  // (the backend also expects exactly this format, so no conversion is needed)
+  // ---------------------------------------------------------------------------
+  const dobInput = form.elements.dateOfBirth;
+
+  // insert the dots automatically while typing: 17081992 -> 17.08.1992
+  dobInput.addEventListener('input', () => {
+    const digits = dobInput.value.replace(/\D/g, '').slice(0, 8);
+    let formatted = digits.slice(0, 2);
+    if (digits.length > 2) formatted += '.' + digits.slice(2, 4);
+    if (digits.length > 4) formatted += '.' + digits.slice(4, 8);
+    dobInput.value = formatted;
+    validateDateOfBirth();
+  });
+
+  // checks the format AND that the date really exists and is in the past
+  function validateDateOfBirth() {
+    const value = dobInput.value;
+    const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value);
+    let message = '';
+
+    if (!match) {
+      message = 'Please enter the date as DD.MM.YYYY';
+    } else {
+      const day = Number(match[1]);
+      const month = Number(match[2]);
+      const year = Number(match[3]);
+      const date = new Date(year, month - 1, day);
+      const exists = date.getFullYear() === year
+                  && date.getMonth() === month - 1
+                  && date.getDate() === day;
+      if (!exists) {
+        message = 'This date does not exist';
+      } else if (date > new Date()) {
+        message = 'Date of birth cannot be in the future';
+      } else if (year < 1900) {
+        message = 'Please check the year';
+      }
+    }
+    dobInput.setCustomValidity(message);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Employment status "Other" -> show an extra text field
+  // ---------------------------------------------------------------------------
+  const employmentSelect = form.elements.employmentStatus;
+  const employmentOtherField = document.getElementById('employmentOtherField');
+  const employmentOtherInput = form.elements.employmentStatusOther;
+
+  function updateEmploymentOther() {
+    const isOther = employmentSelect.value === 'OTHER';
+    employmentOtherField.hidden = !isOther;
+    employmentOtherInput.required = isOther;   // only required when "Other" is selected
+    if (!isOther) employmentOtherInput.value = '';
+  }
+  employmentSelect.addEventListener('change', updateEmploymentOther);
+
+  function showResult(kind, text) {
+    result.className = kind;
+    result.textContent = text;
+  }
+
+  // Live BMI preview (the backend / process uses BMI in the DMN rules)
+  function updateBmi() {
+    const h = Number(form.elements.heightCm.value);
+    const w = Number(form.elements.weightKg.value);
+    bmiPreview.textContent = (h > 0 && w > 0)
+      ? `BMI: ${(w / ((h / 100) ** 2)).toFixed(1)}`
+      : 'BMI: –';
+  }
+  form.elements.heightCm.addEventListener('input', updateBmi);
+  form.elements.weightKg.addEventListener('input', updateBmi);
+
+  // Build the JSON object exactly like the Java class InputForm
+  function collectFormData() {
+    const f = form.elements;
+    return {
+      // personal details (text)
+      name: f.name.value.trim(),
+      dateOfBirth: f.dateOfBirth.value,          // already DD.MM.YYYY
+      gender: f.gender.value,
+      street: f.street.value.trim(),
+      postalCode: f.postalCode.value.trim(),
+      city: f.city.value.trim(),
+      phoneNumber: f.phoneNumber.value.trim(),
+      identityDocumentNumber: f.identityDocumentNumber.value.trim(),
+      identityDocumentCountry: f.identityDocumentCountry.value.trim().toUpperCase(),
+
+      // residence and employment
+      residenceGermany: f.residenceGermany.checked,
+      employmentStatus: f.employmentStatus.value,
+      // only sent when "Other" is selected; the backend needs a matching field in InputForm to keep it
+      employmentStatusOther: f.employmentStatus.value === 'OTHER'
+        ? f.employmentStatusOther.value.trim()
+        : null,
+      grossAnnualIncome: Number(f.grossAnnualIncome.value),
+
+      // health (checkboxes -> true / false)
+      chronicConditionFlag: f.chronicConditionFlag.checked,
+      inpatientTreatmentFlag: f.inpatientTreatmentFlag.checked,
+      psychotherapyFlag: f.psychotherapyFlag.checked,
+      outpatientTreatment: f.outpatientTreatment.checked,
+      dentalTreatmentFlag: f.dentalTreatmentFlag.checked,
+      spinalHistory: f.spinalHistory.checked,
+      allergyFlag: f.allergyFlag.checked,
+      medicationOngoing: f.medicationOngoing.checked,
+      heightCm: Number(f.heightCm.value),
+      weightKg: Number(f.weightKg.value),
+
+      // insurance plan
+      tariffBenefitLevel: f.tariffBenefitLevel.value,
+      deductible: Number(f.deductible.value),
+      priorAdverseDecision: f.priorAdverseDecision.checked
+    };
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();   // stop the browser from reloading the page
+
+    // browser-side check of required fields and formats
+    validateDateOfBirth();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = collectFormData();
+    console.log('Sending application:', JSON.stringify(data, null, 2));
+
+    submitBtn.disabled = true;
+    showResult('ok', 'Sending...');
+
+    try {
+      const response = await fetch('/client/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const text = await response.text();
+
+      if (response.ok) {
+        showResult('ok',
+          `Application submitted (HTTP ${response.status}).\n` +
+          `Business key / ID document number: ${data.identityDocumentNumber}\n` +
+          `You can follow the process instance in CIB seven Cockpit.`);
+      } else if (response.status === 400) {
+        showResult('error',
+          `The application was rejected by the server validation (HTTP 400).\n` +
+          (text || 'Please check the fields and try again.'));
+      } else {
+        showResult('error', `Server error (HTTP ${response.status}).\n${text}`);
+      }
+    } catch (err) {
+      showResult('error',
+        `Could not reach the server: ${err}\n` +
+        `Open this page via http://localhost:8081/ and make sure the app container is running.`);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Test data presets. Each one is designed against the DMN tables:
+  //   eligibilityCheck   rule 1: residenceGermany = false  -> notEligible
+  //   manualReviewRules  rule 4: medicationOngoing = true  -> manualReview
+  //   manualReviewRules  no rule matches                   -> Standard Acceptance (default flow)
+  // ---------------------------------------------------------------------------
+  const BASE = {
+    gender: 'female', street: 'Bergstrasse 24', postalCode: '90402', city: 'Nuernberg',
+    phoneNumber: '+4915123456789', identityDocumentCountry: 'DE',
+    residenceGermany: true, employmentStatus: 'EMPLOYED', grossAnnualIncome: 80000,
+    chronicConditionFlag: false, inpatientTreatmentFlag: false, psychotherapyFlag: false,
+    outpatientTreatment: false, dentalTreatmentFlag: false, spinalHistory: false,
+    allergyFlag: false, medicationOngoing: false,
+    heightCm: 168, weightKg: 62,                      // BMI 22.0 (normal)
+    tariffBenefitLevel: 'standard', deductible: '1000', priorAdverseDecision: false
+  };
+
+  const PRESETS = {
+    standard: {
+      ...BASE,
+      name: 'Anna Schneider', dateOfBirth: '17.08.1992',   // age 34
+      expected: 'Expected path: Eligible -> Customer File Processing -> Automatic Underwriting ' +
+                '(no rule matches) -> Standard Acceptance -> Policy Issuance -> Deliver Policy Documents.\n' +
+                'The token waits at the 1-month objection timer.'
+    },
+    manual: {
+      ...BASE,
+      name: 'Lukas Weber', gender: 'male', dateOfBirth: '05.03.1988',   // age 38
+      street: 'Hauptstrasse 7', postalCode: '10115', city: 'Berlin', phoneNumber: '+4917012345678',
+      heightCm: 182, weightKg: 80,                          // BMI 24.2 (normal)
+      medicationOngoing: true,                              // manualReviewRules rule 4
+      expected: 'Expected path: Eligible -> Automatic Underwriting (medicationOngoing = true) ' +
+                '-> Manual Underwriting.\n' +
+                'The token waits at the "Manual Review" user task. Open Tasklist as demo.\n' +
+                'Suggested requirement from evaluateRequirements: "Current medication list (client)".'
+    },
+    notEligible: {
+      ...BASE,
+      name: 'Maria Rossi', dateOfBirth: '21.11.1990',     // age 36
+      street: 'Via Roma 12', postalCode: '00184', city: 'Roma', phoneNumber: '+393471234567',
+      identityDocumentCountry: 'IT',
+      residenceGermany: false,                              // eligibilityCheck rule 1
+      expected: 'Expected path: Insurance Eligibility Verification (residenceGermany = false) ' +
+                '-> Eligible? No -> Declined.\n' +
+                'The instance ends immediately, so it only shows up in the history, not as a running instance.'
+    }
+  };
+
+  function fillPreset(key) {
+    const preset = PRESETS[key];
+    const f = form.elements;
+
+    for (const [field, value] of Object.entries(preset)) {
+      if (field === 'expected' || !f[field]) continue;
+      if (f[field].type === 'checkbox') {
+        f[field].checked = value;
+      } else {
+        f[field].value = value;
+      }
+    }
+
+    // new random ID number every time, because it is the unique business key
+    f.identityDocumentNumber.value =
+      'TEST' + Math.random().toString(36).slice(2, 10).toUpperCase();
+
+    updateBmi();
+    updateEmploymentOther();
+    validateDateOfBirth();
+    showResult('ok', `Test data "${key}" filled in. Click "Submit application".\n\n${preset.expected}`);
+  }
+
+  document.querySelectorAll('button[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => fillPreset(btn.dataset.preset));
+  });
+</script>
+</body>
+</html>
