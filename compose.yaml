@@ -1,21 +1,11 @@
+# Base stack: BPMN engine, packaged application and shared PostgreSQL server.
 services:
-  artemis:
-    image: apache/activemq-artemis:latest
-    environment:
-      ARTEMIS_USER: insurance
-      ARTEMIS_PASSWORD: insurance_dev
-      ANONYMOUS_LOGIN: "false"
-    ports:
-      - "61616:61616"
-      - "8161:8161"
-    volumes:
-      - artemis-data:/var/lib/artemis-instance
-    restart: unless-stopped
   cibseven:
     image: cibseven/cibseven:2.2.0
     ports:
       - "8080:8080"
     environment:
+      WORKFLOW_ENGINE_TOKEN: ${WORKFLOW_ENGINE_TOKEN:?Run scripts/configure-local.py}
       HISTORY_LEVEL: audit
       DB_DRIVER: org.postgresql.Driver
       DB_URL: jdbc:postgresql://postgres:5432/insurance
@@ -25,23 +15,29 @@ services:
       - postgres
     volumes:
       - ./config/bpm-platform.xml:/camunda/conf/bpm-platform.xml:ro
-  document-agent:
-    build:
-      context: ../insurance-document-agent
-      dockerfile: Dockerfile
-    env_file:
-      - ../insurance-document-agent/.env
-    ports:
-      - "3002:3001"
   app:
     build:
       context: .
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile
+    environment:
+      CIBSEVEN_URL: http://cibseven:8080/engine-rest
+      WORKFLOW_REVIEW_ASSIGNEE: ${WORKFLOW_REVIEW_ASSIGNEE:-demo}
+      SMTP_HOST: ${SMTP_HOST:-localhost}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_START_TLS: ${SMTP_START_TLS:-REQUIRED}
+      SMTP_AUTH_METHODS: ${SMTP_AUTH_METHODS:-PLAIN LOGIN}
+      MAIL_FROM: ${MAIL_FROM:-}
+      BPM_TRACE_SENSITIVE: ${BPM_TRACE_SENSITIVE:-false}
+      WORKFLOW_CLIENT_TOKEN: ${WORKFLOW_CLIENT_TOKEN:?Run scripts/configure-local.py}
+      WORKFLOW_STAFF_TOKEN: ${WORKFLOW_STAFF_TOKEN:?Run scripts/configure-local.py}
+      WORKFLOW_ENGINE_TOKEN: ${WORKFLOW_ENGINE_TOKEN:?Run scripts/configure-local.py}
+    depends_on:
+      - postgres
+      - cibseven
     ports:
       - "8081:8081"
-    volumes:
-      - .:/app
-      - maven-cache:/root/.m2
 
   postgres:
     image: postgres:18
@@ -52,9 +48,8 @@ services:
     ports:
       - "5434:5432"
     volumes:
-      - postgres-data:/var/lib/postgresql
+      - postgres-data:/var/lib/postgresql # Persist data independently of this container.
+      - ./scripts/schema.sql:/docker-entrypoint-initdb.d/insurance.sql:ro
 
 volumes:
-  maven-cache:
   postgres-data:
-  artemis-data:

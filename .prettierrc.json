@@ -1,0 +1,16 @@
+{
+  "printWidth": 100,
+  "tabWidth": 4,
+  "trailingComma": "none",
+  "plugins": [
+    "prettier-plugin-java",
+    "@prettier/plugin-xml",
+    "prettier-plugin-sql",
+    "prettier-plugin-sh"
+  ],
+  "overrides": [
+    { "files": ["*.yaml", "*.yml", "*.json", "*.js", "*.md"], "options": { "tabWidth": 2 } },
+    { "files": ["*.bpmn", "*.dmn"], "options": { "parser": "xml" } },
+    { "files": "*.sql", "options": { "language": "postgresql" } }
+  ]
+}

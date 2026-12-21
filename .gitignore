@@ -43,3 +43,11 @@ nb-configuration.xml
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local formatting tools
+node_modules/
+.venv/

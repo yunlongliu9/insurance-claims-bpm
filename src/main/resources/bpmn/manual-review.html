@@ -1,0 +1,217 @@
+<!-- CIB7 renders this fragment inside its own form and supplies Save and Complete. -->
+<section id="review">
+    <style>
+        #review {
+            max-width: 52rem;
+            margin: 1rem auto;
+            color: #172a3d;
+        }
+        #review dl {
+            display: grid;
+            grid-template-columns: minmax(7rem, 24%) 1fr;
+            gap: 0.45rem 1rem;
+            padding: 1rem;
+            background: #f3f6fa;
+            border-radius: 0.5rem;
+        }
+        #review dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+        #review label {
+            display: block;
+            font-weight: 600;
+            margin: 1rem 0 0.35rem;
+        }
+        #review :is(input, select, textarea) {
+            width: 100%;
+            padding: 0.55rem;
+            border: 1px solid #879aad;
+            border-radius: 0.35rem;
+            background: white;
+        }
+        #review [aria-invalid="true"] {
+            border-color: #b94b28;
+        }
+        #review p {
+            margin: 0.6rem 0;
+        }
+        #review-message {
+            color: #943d1e;
+            font-weight: 600;
+        }
+        #review-message:empty {
+            display: none;
+        }
+        /* The host otherwise inserts raw HTTP errors, sometimes including session data. */
+        #embeddedFormError {
+            display: none !important;
+        }
+    </style>
+    <dl id="review-summary"></dl>
+    <label for="documentChoice">Additional documents</label>
+    <select
+        id="documentChoice"
+        cam-variable-name="documentChoice"
+        cam-variable-type="String"
+        required
+    >
+        <option value="">Choose an option</option>
+        <option value="DOCTOR">Request additional documents from doctor</option>
+        <option value="CLIENT">Request additional documents from client</option>
+        <option value="NONE">No further documents required</option>
+    </select>
+    <div hidden>
+        <label for="underwritingResult">Underwriting decision</label>
+        <select
+            id="underwritingResult"
+            cam-variable-name="underwritingResult"
+            cam-variable-type="String"
+        >
+            <option value="">Choose a decision</option>
+            <option value="STANDARD">Standard Acceptance</option>
+            <option value="RATED">Rated Acceptance</option>
+            <option value="EXCLUSION">Acceptance with Exclusion</option>
+            <option value="DECLINED">Decline</option>
+        </select>
+    </div>
+    <div hidden>
+        <label for="premiumSurcharge">Monthly surcharge</label>
+        <input
+            id="premiumSurcharge"
+            type="text"
+            inputmode="decimal"
+            placeholder="25.50"
+            cam-variable-name="premiumSurcharge"
+            cam-variable-type="String"
+        />
+    </div>
+    <div hidden>
+        <label for="exclusions">Specific exclusion terms</label>
+        <textarea
+            id="exclusions"
+            rows="2"
+            cam-variable-name="exclusions"
+            cam-variable-type="String"
+        ></textarea>
+    </div>
+    <label for="reviewComments">Internal comments (optional)</label>
+    <textarea
+        id="reviewComments"
+        rows="2"
+        cam-variable-name="reviewComments"
+        cam-variable-type="String"
+    ></textarea>
+    <p id="review-message" role="status" aria-live="polite"></p>
+</section>
+<script cam-script type="text/form-script">
+    const byId = id => document.getElementById(id);
+    const review = byId("review");
+    const complete = byId("submitButton");
+    const message = byId("review-message");
+    const choice = byId("documentChoice");
+    const decision = byId("underwritingResult");
+    const surcharge = byId("premiumSurcharge");
+    const exclusions = byId("exclusions");
+    const variables = camForm.variableManager;
+    const summary = {
+      applicationId: "Application ID", reviewPerson: "Applicant", reviewContact: "Contact",
+      reviewDoctor: "Doctor email", reviewIdentity: "Identity and residence",
+      reviewIncome: "Employment", reviewPlan: "Insurance plan", reviewCoverage: "Coverage",
+      reviewHistory: "Risk profile", reviewConditions: "Health answers marked Yes",
+      clientEvidence: "Client responses", doctorEvidence: "Doctor responses"
+    };
+    complete.disabled = true;
+    let ready = false;
+    let valid = false;
+    let maxSurcharge = 0;
+    camForm.on("form-loaded", function () {
+      for (const key of [...Object.keys(summary), "reviewBasePremium"]) variables.fetchVariable(key);
+    });
+
+    // Remove inactive answers so switching decisions cannot submit a stale surcharge.
+    function requireWhen(field, active) {
+      field.parentElement.hidden = !active;
+      field.required = active;
+      if (!active) field.value = "";
+    }
+
+    function validate() {
+      if (!ready) return false;
+      requireWhen(decision, choice.value === "NONE");
+      requireWhen(surcharge, decision.value === "RATED");
+      requireWhen(exclusions, decision.value === "EXCLUSION");
+      let problem = "";
+      let invalid;
+      if (!choice.value) {
+        invalid = choice;
+        problem = "Choose whether you need more documents.";
+      } else if (decision.required && !decision.value) {
+        invalid = decision;
+        problem = "Select an underwriting decision.";
+      } else if (surcharge.required) {
+        const value = surcharge.value;
+        if (!/^\d+(\.\d{1,2})?$/.test(value) || Number(value) <= 0) {
+          invalid = surcharge;
+          problem = "Enter a positive monthly surcharge, such as 25.50. Use a decimal point and at most two decimal places.";
+        } else if (Number(value) > maxSurcharge) {
+          invalid = surcharge;
+          problem = "Enter a monthly surcharge of " + maxSurcharge.toFixed(2) + " or less.";
+        }
+      } else if (exclusions.required && !exclusions.value.trim()) {
+        invalid = exclusions;
+        problem = "Describe what the policy will exclude.";
+      }
+      for (const field of [choice, decision, surcharge, exclusions]) {
+        field.setAttribute("aria-invalid", String(field === invalid));
+        field.setAttribute("aria-describedby", "review-message");
+      }
+      message.textContent = problem;
+      valid = !problem;
+      complete.disabled = !valid;
+      return valid;
+    }
+
+    // Read-only values are rendered as text and removed from the submitted variables.
+    camForm.on("variables-applied", function () {
+      for (const [key, label] of Object.entries(summary)) {
+        const term = document.createElement("dt");
+        const value = document.createElement("dd");
+        term.textContent = label;
+        value.textContent = variables.variableValue(key) || "—";
+        byId("review-summary").append(term, value);
+        variables.destroyVariable(key);
+      }
+      const base = Number(variables.variableValue("reviewBasePremium") || 0);
+      maxSurcharge = (999999999999 - Math.round(base * 100)) / 100;
+      variables.destroyVariable("reviewBasePremium");
+      ready = true;
+      validate();
+    });
+    review.addEventListener("input", validate);
+    review.addEventListener("change", validate);
+    camForm.on("submit", function () {
+      if (!validate()) camForm.submitPrevented = true;
+    });
+
+    // CIB7 re-enables buttons after Save or a failed submission. Recheck the form.
+    new MutationObserver(function () {
+      if (!complete.disabled && !valid) complete.disabled = true;
+    }).observe(complete, { attributes: true, attributeFilter: ["disabled"] });
+    // Translate host errors into fixed text. Never copy a token or stack trace into the form.
+    const errors = byId("embeddedFormError");
+    new MutationObserver(function () {
+      const error = errors.textContent;
+      if (!error) return;
+      if (/TokenExpired|401|Unauthorized/i.test(error)) {
+        message.textContent = "Your session expired. Sign in again and reopen this task.";
+      } else if (/Review validation failed: 409|Task.*not found/i.test(error)) {
+        message.textContent = "This review may have changed. Refresh your task list before continuing.";
+      } else if (/Review validation failed: 400/.test(error)) {
+        message.textContent = "Check your decision and its required fields, then try again.";
+      } else {
+        message.textContent = "We could not confirm the save. Refresh your task list and check whether this review is still open before trying again.";
+      }
+      errors.textContent = "";
+    }).observe(errors, { childList: true });
+</script>

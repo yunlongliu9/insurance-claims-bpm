@@ -1,0 +1,14 @@
+.git/
+.env
+.env.*
+!.env.example
+target/
+node_modules/
+__pycache__/
+.venv/
+# Generated IDE/plugin hooks and Java property syntax are not formatter inputs.
+.github/modernize/
+*.properties
+# Maven wrapper scripts are maintained upstream.
+mvnw
+mvnw.cmd

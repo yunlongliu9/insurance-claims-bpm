@@ -1,0 +1,10 @@
+# Overlay compose.yaml with this file; unspecified services and settings are inherited.
+services:
+  app:
+    build:
+      dockerfile: tools/dev/Dockerfile
+    volumes:
+      - .:/app # Share local source with Quarkus development mode.
+      - maven-cache:/root/.m2 # Retain downloaded dependencies across container recreation.
+volumes:
+  maven-cache:
